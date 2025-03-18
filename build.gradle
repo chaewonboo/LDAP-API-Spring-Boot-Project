@@ -1,0 +1,45 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.4.1'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.dsmentoring'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	// developmentOnly: 해당 라이브러리는 개발 환경에만 적용된다는 의미,  jar, war 파일에는 이 라이브러리가 포함 x
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	// LDAP Library 최신버전
+	implementation 'com.unboundid:unboundid-ldapsdk:7.0.2'
+	// ldap검색시 입력값이 null일경우 검사
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	// JWT 사용을 위한 Implement
+	implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+	implementation 'io.jsonwebtoken:jjwt-impl:0.11.5'
+	implementation 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+	// Spring Security 추가
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.security:spring-security-config'
+	implementation 'org.springframework.security:spring-security-web'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	// Postman 없이 web상에서 swagger를 통한 REST API Test
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.3'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
