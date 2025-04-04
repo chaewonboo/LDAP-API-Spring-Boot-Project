@@ -13,7 +13,7 @@ import java.util.Map;
 // UnboundID 클라이언트를 사용해 LDAP 서버와 상호작용하는 로직을 구현
 @Service
 public class LdapSearchEntryService {
-    // Spring Bean을 자동으로 주입하는 Annotation
+
     @Autowired
     private LDAPConnection ldapConnection;
 
@@ -22,7 +22,6 @@ public class LdapSearchEntryService {
 
         SearchRequest searchRequest = new SearchRequest(
                 request.getSearchBase(),
-                // unboundid 내에 자체적으로 있는 Parameter를 SUB값으로 고정
                 SearchScope.SUB,
                 request.getSearchFilter(),
                 request.getAttributesInput().toArray(new String[0])
@@ -30,18 +29,21 @@ public class LdapSearchEntryService {
 
         SearchResult searchResult = ldapConnection.search(searchRequest);
 
-        // For문 searchResult.getSearchEntries() 반환 타입: Collection<SearchResultEntry>
         for (SearchResultEntry entry : searchResult.getSearchEntries()) {
             Map<String, Object> entryMap = new HashMap<>();
             entryMap.put("dn", entry.getDN());
 
-            Map<String, String> attributesMap = new HashMap<>();
+            Map<String, Object> attributesMap = new HashMap<>();
             for (Attribute attribute : entry.getAttributes()) {
-                attributesMap.put(attribute.getName(), attribute.getValue());
+                String[] values = attribute.getValues();
+                if (values.length == 1) {
+                    attributesMap.put(attribute.getName(), values[0]);
+                } else {
+                    attributesMap.put(attribute.getName(), List.of(values));
+                }
             }
+
             entryMap.put("attributes", attributesMap);
-            
-            // List에 최종값 저장
             results.add(entryMap);
         }
 
