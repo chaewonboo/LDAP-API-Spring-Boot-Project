@@ -23,8 +23,8 @@ public class SyncScheduler {
     public void scheduleSingleJob(String systemName) throws Exception {
         // 1. LDAP에서 해당 systemName의 설정 조회
         LdapSearchEntryRequest request = new LdapSearchEntryRequest();
-        request.setSearchBase("ou=syncConfigs,o=dsmentoring");
-        request.setSearchFilter("(systemName=" + systemName + ")");
+        request.setSearchBase("system=싱크정보,systemName=" + systemName + ",ou=syncConfigs,o=dsmentoring");
+        request.setSearchFilter("(objectClass=syncConfig)");
         request.setAttributesInput(List.of("*"));
 
         List<Map<String, Object>> result = ldapSearchEntryService.searchLdapEntries(request);

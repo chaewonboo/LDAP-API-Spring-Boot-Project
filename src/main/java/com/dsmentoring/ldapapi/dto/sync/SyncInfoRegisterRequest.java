@@ -1,9 +1,8 @@
 package com.dsmentoring.ldapapi.dto.sync;
 
 import jakarta.validation.constraints.NotNull;
-import java.util.Map;
 
-public class SyncRegisterRequest {
+public class SyncInfoRegisterRequest {
 
     @NotNull(message = "시스템명은 필수입니다.")
     private String systemName;
@@ -37,8 +36,6 @@ public class SyncRegisterRequest {
 
     @NotNull(message = "DB 드라이버는 필수입니다.")
     private String dbDriver;
-
-    private Map<String, String> mappingAttributes; // LDAP 속성 → DB 컬럼명 매핑
 
     // Getter & Setter
     public String getSystemName() { return systemName; }
@@ -74,11 +71,4 @@ public class SyncRegisterRequest {
     public String getDbDriver() { return dbDriver; }
     public void setDbDriver(String dbDriver) { this.dbDriver = dbDriver; }
 
-    public Map<String, String> getMappingAttributes() {
-        return mappingAttributes;
-    }
-
-    public void setMappingAttributes(Map<String, String> mappingAttributes) {
-        this.mappingAttributes = mappingAttributes;
-    }
 }

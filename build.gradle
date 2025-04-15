@@ -15,6 +15,9 @@ java {
 
 repositories {
 	mavenCentral()
+	maven {
+		url 'https://maven.cubrid.org/'
+	}
 }
 
 dependencies {
@@ -45,6 +48,10 @@ dependencies {
 	// Mariadb Test
 	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
 	implementation 'org.mariadb.jdbc:mariadb-java-client:3.1.4'
+
+
+	// Cubrid Test
+	implementation 'cubrid:cubrid-jdbc:11.3.0.0047'
 }
 
 tasks.named('test') {

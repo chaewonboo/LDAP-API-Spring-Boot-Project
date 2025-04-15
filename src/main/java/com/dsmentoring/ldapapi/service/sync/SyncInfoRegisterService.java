@@ -20,7 +20,7 @@ public class SyncRegisterService {
     private LDAPConnection ldapConnection;
 
     public String registerSyncEntry(SyncRegisterRequest request) throws Exception {
-        // 1. 상위 OU 생성
+        // 1. 상위 OU 생성, 뒤에 o=dsmentoring 도 자동 입력하도록 수정
         String configParentDn = "ou=syncConfigs,o=dsmentoring";
         String mappingParentDn = "ou=syncMapping,o=dsmentoring";
 
@@ -28,10 +28,12 @@ public class SyncRegisterService {
         createOuIfNotExists(mappingParentDn, "syncMapping");
 
         // 2. 동기화 설정 Entry 등록
+        // "systemName=정부디렉토리,ou=syncConfigs,o=dsmentoring" 생성
         String mainDn = "systemName=" + request.getSystemName() + "," + configParentDn;
         LdapAddEntryRequest entryRequest = new LdapAddEntryRequest();
         entryRequest.setDistinguishedName(mainDn);
-        entryRequest.setObjectClassInput(List.of("top", "syncConfig"));
+        entryRequest.setObjectClassInput(List.of("top"));
+        // 여기까지 하면 "systemName=정부디렉토리,ou=syncConfigs,o=dsmentoring" 생성됨
 
         Map<String, List<String>> attributes = new HashMap<>();
         attributes.put("systemName", List.of(request.getSystemName()));
@@ -89,7 +91,9 @@ public class SyncRegisterService {
     // 부모 DN 생성
     private void createOuIfNotExists(String dn, String ouName) throws LDAPException {
         if (!isDnExists(dn)) {
+            // "ou=syncConfigs,o=dsmentoring" 이게 존재 하지 않으면 생성
             List<Attribute> attributes = new ArrayList<>();
+            // 기존 ouName에 syncConfigs, syncMapping 이 들어갔음
             attributes.add(new Attribute("objectClass", "organizationalUnit"));
             attributes.add(new Attribute("ou", ouName));
 

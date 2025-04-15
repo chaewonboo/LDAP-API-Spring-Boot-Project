@@ -1,14 +1,20 @@
 package com.dsmentoring.ldapapi.controller;
 
-import com.dsmentoring.ldapapi.dto.sync.SyncRegisterRequest;
-import com.dsmentoring.ldapapi.service.sync.SyncRegisterService;
+import com.dsmentoring.ldapapi.dto.sync.SyncInfoRegisterRequest;
+import com.dsmentoring.ldapapi.service.sync.SyncInfoRegisterService;
 import com.dsmentoring.ldapapi.service.sync.SyncSearchService;
 import com.dsmentoring.ldapapi.dto.sync.SyncRunRequest;
 import com.dsmentoring.ldapapi.service.sync.SyncExecuteService;
 import com.dsmentoring.ldapapi.scheduler.SyncScheduler;
+import com.dsmentoring.ldapapi.dto.sync.SyncMapRegisterRequest;
+import com.dsmentoring.ldapapi.service.sync.SyncMapRegisterService;
+import com.dsmentoring.ldapapi.service.sync.SyncConfigUpdateService;
+import com.dsmentoring.ldapapi.dto.attribute.LdapReplaceAttributeRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
+
 
 import java.util.List;
 import java.util.Map;
@@ -18,7 +24,7 @@ import java.util.Map;
 public class LdapSyncController {
 
     @Autowired
-    private SyncRegisterService syncRegisterService;
+    private SyncInfoRegisterService syncRegisterService;
 
     @Autowired
     private SyncSearchService syncSearchService;
@@ -29,13 +35,29 @@ public class LdapSyncController {
     @Autowired
     private SyncScheduler syncScheduler;
 
+    @Autowired
+    private SyncMapRegisterService syncMapRegisterService;
+
+    @Autowired
+    private SyncConfigUpdateService syncConfigUpdateService;
+
     @PostMapping("/register")
-    public ResponseEntity<String> registerSync(@RequestBody SyncRegisterRequest request) {
+    public ResponseEntity<String> registerSync(@RequestBody SyncInfoRegisterRequest request) {
         try {
             String result = syncRegisterService.registerSyncEntry(request);
             return ResponseEntity.ok(result);
         } catch (Exception e) {
             return ResponseEntity.status(500).body("등록 실패: " + e.getMessage());
+        }
+    }
+
+    @PostMapping("/map_register")
+    public ResponseEntity<String> registerMapping(@RequestBody SyncMapRegisterRequest request) {
+        try {
+            String result = syncMapRegisterService.registerSyncMap(request);
+            return ResponseEntity.ok("매핑 등록 성공: " + result);
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("매핑 등록 실패: " + e.getMessage());
         }
     }
 
@@ -64,5 +86,11 @@ public class LdapSyncController {
         } catch (Exception e) {
             return ResponseEntity.status(500).body("실행 실패: " + e.getMessage());
         }
+    }
+
+    @PostMapping("/update-config")
+    public ResponseEntity<String> updateAndResync(@RequestBody @Valid LdapReplaceAttributeRequest request) throws Exception {
+        String result = syncConfigUpdateService.updateAndReschedule(request);
+        return ResponseEntity.ok(result);
     }
 }

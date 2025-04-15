@@ -15,9 +15,11 @@ import java.util.*;
 @Service
 public class SyncExecuteService {
 
+    // 1. Sync 하려는 정보 확인을 위해 SeachEntry Service 실행
     @Autowired
     private LdapSearchEntryService ldapSearchEntryService;
 
+    // 2. 실제 Run Controller 에서 실행하는 함수
     public String syncToDatabase(String systemName) throws Exception {
         Map<String, Object> dbConfig = getDbConfigFromLdap(systemName);
         Map<String, String> mapping = getAttributeMappingFromLdap(systemName);
@@ -25,6 +27,9 @@ public class SyncExecuteService {
         if (dbConfig == null || mapping == null) {
             throw new IllegalArgumentException("LDAP에서 DB 설정 또는 매핑 정보를 찾을 수 없습니다: " + systemName);
         }
+
+        // cubrid와 mariadb에 따라 다른 타입의 db 정보 가져오게 설정
+        String dbType = extract(dbConfig.get("dbType")).toLowerCase();
 
         HikariDataSource dataSource = createDataSource(dbConfig);
         List<Map<String, Object>> entries = getLdapEntries();
@@ -77,37 +82,43 @@ public class SyncExecuteService {
                     }
                 }
 
-                StringBuilder columns = new StringBuilder();
-                StringBuilder placeholders = new StringBuilder();
-                StringBuilder updates = new StringBuilder();
-                List<String> values = new ArrayList<>();
-
-                for (Map.Entry<String, String> col : columnValues.entrySet()) {
-                    String colName = col.getKey();
-                    String colValue = col.getValue();
-
-                    if (columns.length() > 0) {
-                        columns.append(", ");
-                        placeholders.append(", ");
-                    }
-
-                    columns.append("`").append(colName).append("`");
-                    placeholders.append("?");
-                    values.add(colValue);
-
-                    if (!"dn".equalsIgnoreCase(colName)) {
-                        if (updates.length() > 0) updates.append(", ");
-                        updates.append("`").append(colName).append("`=VALUES(`").append(colName).append("`)");
-                    }
+                String sql;
+                if ("mariadb".equals(dbType)) {
+                    sql = buildInsertOrUpdateMariaDB(columnValues);
+                } else if ("cubrid".equals(dbType)) {
+                    sql = buildInsertOrUpdateCUBRID(columnValues);
+                } else {
+                    throw new IllegalArgumentException("지원하지 않는 DB 유형: " + dbType);
                 }
 
-                String sql = "INSERT INTO ldap_entries (" + columns + ") VALUES (" + placeholders + ")"
-                        + (updates.length() > 0 ? " ON DUPLICATE KEY UPDATE " + updates : "");
-
                 try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-                    for (int i = 0; i < values.size(); i++) {
-                        stmt.setString(i + 1, values.get(i));
+                    int idx = 1;
+
+                    if ("cubrid".equals(dbType)) {
+                        stmt.setString(idx++, columnValues.get("dn"));
+
+                        for (Map.Entry<String, String> entry1 : columnValues.entrySet()) {
+                            if (!"dn".equalsIgnoreCase(entry1.getKey())) {
+                                stmt.setString(idx++, entry1.getValue());
+                            }
+                        }
+
+                        for (String val : columnValues.values()) {
+                            stmt.setString(idx++, val);
+                        }
+
+                    } else if ("mariadb".equals(dbType)) {
+                        for (String val : columnValues.values()) {
+                            stmt.setString(idx++, val);
+                        }
+
+                        for (Map.Entry<String, String> entry2 : columnValues.entrySet()) { // entry → entry2
+                            if (!"dn".equalsIgnoreCase(entry2.getKey())) {
+                                stmt.setString(idx++, entry2.getValue());
+                            }
+                        }
                     }
+
                     stmt.executeUpdate();
                     count++;
                 }
@@ -119,20 +130,80 @@ public class SyncExecuteService {
         }
     }
 
+    // ***MariaDB & Cubrid DB 분할!
+
+    private String buildInsertOrUpdateMariaDB(Map<String, String> columnValues) {
+        // Maria DB일 경우 사용할 SQL 문
+        StringBuilder columns = new StringBuilder();
+        StringBuilder placeholders = new StringBuilder();
+        StringBuilder updates = new StringBuilder();
+
+        for (String col : columnValues.keySet()) {
+            if (columns.length() > 0) {
+                columns.append(", ");
+                placeholders.append(", ");
+            }
+            columns.append("`").append(col).append("`");
+            placeholders.append("?");
+
+            if (!"dn".equalsIgnoreCase(col)) {
+                if (updates.length() > 0) updates.append(", ");
+                updates.append("`").append(col).append("`=VALUES(`").append(col).append("`)");
+            }
+        }
+
+        return "INSERT INTO ldap_entries (" + columns + ") VALUES (" + placeholders + ")"
+                + (updates.length() > 0 ? " ON DUPLICATE KEY UPDATE " + updates : "");
+    }
+
+    private String buildInsertOrUpdateCUBRID(Map<String, String> columnValues) {
+        // Cubrid DB일 경우 사용할 sql 문
+        StringBuilder sql = new StringBuilder();
+
+        // 1. MERGE 기본 구문
+        sql.append("MERGE INTO ldap_entries target USING (SELECT ? AS dn FROM db_root) source ON target.dn = source.dn ");
+
+        // 2. UPDATE 구문
+        sql.append("WHEN MATCHED THEN UPDATE SET ");
+        boolean first = true;
+        for (String col : columnValues.keySet()) {
+            if (!col.equalsIgnoreCase("dn")) {
+                if (!first) sql.append(", ");
+                sql.append(col).append(" = ?");
+                first = false;
+            }
+        }
+
+        // 3. INSERT 구문
+        sql.append(" WHEN NOT MATCHED THEN INSERT (");
+        sql.append(String.join(", ", columnValues.keySet()));
+        sql.append(") VALUES (");
+        sql.append("?,".repeat(columnValues.size()));
+        sql.setLength(sql.length() - 1); // 마지막 콤마 제거
+        sql.append(")");
+
+        return sql.toString();
+    }
+
+
+
     private Map<String, Object> getDbConfigFromLdap(String systemName) throws Exception {
-        return getAttributesFromDn("systemName=" + systemName + ",ou=syncConfigs,o=dsmentoring");
+        // 3. 현재로는 고정된 o=dsmentoring을 받음 추후 이부분을 수정, ou=syncConfigs는 괜찮은듯
+        return getAttributesFromDn("system=싱크정보,systemName=" + systemName + ",ou=syncConfigs,o=dsmentoring");
     }
 
     private Map<String, String> getAttributeMappingFromLdap(String systemName) throws Exception {
-        Map<String, Object> attrs = getAttributesFromDn("systemMapping=" + systemName + ",ou=syncMapping,o=dsmentoring");
+        Map<String, Object> attrs = getAttributesFromDn("userMap=매핑정보,systemName=" + systemName + ",ou=syncConfigs,o=dsmentoring");
         if (attrs == null) return null;
 
         Map<String, String> result = new LinkedHashMap<>();
+        Set<String> ignoreKeys = Set.of(
+                "objectClass", "createdAt", "updatedAt", "systemMapping", "systemName", "userMap", "orgMap"
+        );
+
         for (Map.Entry<String, Object> entry : attrs.entrySet()) {
             String key = entry.getKey();
-            if (!key.equalsIgnoreCase("createdAt")
-                    && !key.equalsIgnoreCase("updatedAt")
-                    && !key.equalsIgnoreCase("systemMapping")) {
+            if (!ignoreKeys.contains(key)) {
                 result.put(key, extract(entry.getValue()));
             }
         }
@@ -140,13 +211,16 @@ public class SyncExecuteService {
     }
 
     private Map<String, Object> getAttributesFromDn(String dn) throws Exception {
+        // 4. 정부디렉토리 syncConfigs에 있는 데이터를 가져옴
         LdapSearchEntryRequest request = new LdapSearchEntryRequest();
         request.setSearchBase(dn);
         request.setSearchFilter("(objectClass=*)");
         request.setAttributesInput(List.of("*"));
 
         List<Map<String, Object>> result = ldapSearchEntryService.searchLdapEntries(request);
-        if (result.isEmpty()) return null;
+        if (result.isEmpty()) {
+            return null;
+        }
 
         return (Map<String, Object>) result.get(0).get("attributes");
     }
@@ -162,15 +236,36 @@ public class SyncExecuteService {
 
     private HikariDataSource createDataSource(Map<String, Object> config) {
         HikariConfig hikari = new HikariConfig();
-        String dbUrl = "jdbc:" + extract(config.get("dbType")) + "://" +
-                extract(config.get("dbHost")) + ":" +
-                extract(config.get("dbPort")) + "/" +
-                extract(config.get("dbName"));
 
-        hikari.setJdbcUrl(dbUrl);
-        hikari.setUsername(extract(config.get("dbUser")));
-        hikari.setPassword(extract(config.get("dbPassword")));
-        hikari.setDriverClassName(extract(config.get("dbDriver")));
+        // DB 종류에 따라 JDBC 다르게 수정
+        String dbType = extract(config.get("dbType")).toLowerCase();
+        String dbUrl;
+        if ("cubrid".equals(dbType)) {
+            dbUrl = "jdbc:CUBRID:" +
+                    extract(config.get("dbHost")) + ":" +
+                    extract(config.get("dbPort")) + ":" +
+                    extract(config.get("dbName")) + ":" +
+                    extract(config.get("dbUser")) + ":" +
+                    extract(config.get("dbPassword")) + ":";
+
+            // CUBRID는 URL에 계정 정보를 넣기 때문에 setUsername/setPassword 필요 없음
+            hikari.setJdbcUrl(dbUrl);
+            hikari.setDriverClassName(extract(config.get("dbDriver")));
+
+        }else {
+            dbUrl = "jdbc:" + dbType + "://" +
+                    extract(config.get("dbHost")) + ":" +
+                    extract(config.get("dbPort")) + "/" +
+                    extract(config.get("dbName"));
+
+            hikari.setJdbcUrl(dbUrl);
+            hikari.setUsername(extract(config.get("dbUser")));
+            hikari.setPassword(extract(config.get("dbPassword")));
+            hikari.setDriverClassName(extract(config.get("dbDriver")));
+        }
+
+        System.out.println("[DEBUG] DB URL: " + dbUrl);
+        System.out.println("[DEBUG] DB USER: " + extract(config.get("dbUser")));
         return new HikariDataSource(hikari);
     }
 
