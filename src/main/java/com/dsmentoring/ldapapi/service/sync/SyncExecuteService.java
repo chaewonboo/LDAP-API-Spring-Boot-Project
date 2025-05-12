@@ -87,7 +87,14 @@ public class SyncExecuteService {
                     sql = buildInsertOrUpdateMariaDB(columnValues);
                 } else if ("cubrid".equals(dbType)) {
                     sql = buildInsertOrUpdateCUBRID(columnValues);
-                } else {
+                } else if ("postgresql".equals(dbType)) {
+                    sql = buildInsertOrUpdatePostgreSQL(columnValues);
+                } else if ("tibero".equals(dbType)) {
+                    sql = buildInsertOrUpdateTibero(columnValues);
+                } else if ("oracle".equals(dbType)) {
+                    sql = buildInsertOrUpdateOracle(columnValues);
+                }
+                else {
                     throw new IllegalArgumentException("지원하지 않는 DB 유형: " + dbType);
                 }
 
@@ -116,6 +123,37 @@ public class SyncExecuteService {
                             if (!"dn".equalsIgnoreCase(entry2.getKey())) {
                                 stmt.setString(idx++, entry2.getValue());
                             }
+                        }
+                    } else if ("postgresql".equals(dbType)) {
+                        for (String val : columnValues.values()) {
+                            stmt.setString(idx++, val);
+                        }
+                    } else if ("tibero".equals(dbType)) {
+                        // 1. USING 절 dn
+                        stmt.setString(idx++, columnValues.get("dn"));
+
+                        // 2. UPDATE SET col1 = ?, col2 = ?, ...
+                        for (Map.Entry<String, String> entry3 : columnValues.entrySet()) {
+                            if (!"dn".equalsIgnoreCase(entry3.getKey())) {
+                                stmt.setString(idx++, entry3.getValue());
+                            }
+                        }
+
+                        // 3. INSERT INTO (...) VALUES (?, ?, ...)
+                        for (String val : columnValues.values()) {
+                            stmt.setString(idx++, val);
+                        }
+                    } else if ("oracle".equals(dbType)) {
+                        stmt.setString(idx++, columnValues.get("dn")); // USING 절
+
+                        for (Map.Entry<String, String> entry3 : columnValues.entrySet()) {
+                            if (!"dn".equalsIgnoreCase(entry3.getKey())) {
+                                stmt.setString(idx++, entry3.getValue()); // UPDATE SET
+                            }
+                        }
+
+                        for (String val : columnValues.values()) {
+                            stmt.setString(idx++, val); // INSERT VALUES
                         }
                     }
 
@@ -185,6 +223,79 @@ public class SyncExecuteService {
         return sql.toString();
     }
 
+    private String buildInsertOrUpdatePostgreSQL(Map<String, String> columnValues) {
+        StringBuilder columns = new StringBuilder();
+        StringBuilder placeholders = new StringBuilder();
+        StringBuilder updates = new StringBuilder();
+
+        for (String col : columnValues.keySet()) {
+            if (columns.length() > 0) {
+                columns.append(", ");
+                placeholders.append(", ");
+            }
+            columns.append("\"").append(col).append("\""); // ✅ PostgreSQL은 컬럼명 큰따옴표로 감싸야 함
+            placeholders.append("?");
+
+            if (!"dn".equalsIgnoreCase(col)) {
+                if (updates.length() > 0) updates.append(", ");
+                updates.append("\"").append(col).append("\"=EXCLUDED.").append("\"").append(col).append("\"");
+            }
+        }
+
+        return "INSERT INTO ldap_entries (" + columns + ") VALUES (" + placeholders + ")"
+                + (updates.length() > 0 ? " ON CONFLICT (dn) DO UPDATE SET " + updates : "");
+    }
+
+    private String buildInsertOrUpdateTibero(Map<String, String> columnValues) {
+        StringBuilder columns = new StringBuilder();
+        StringBuilder placeholders = new StringBuilder();
+        StringBuilder updates = new StringBuilder();
+
+        for (String col : columnValues.keySet()) {
+            if (columns.length() > 0) {
+                columns.append(", ");
+                placeholders.append(", ");
+            }
+            columns.append(col);
+            placeholders.append("?");
+
+            if (!"dn".equalsIgnoreCase(col)) {
+                if (updates.length() > 0) updates.append(", ");
+                updates.append(col).append(" = ?");
+            }
+        }
+
+        return "MERGE INTO ldap_entries target " +
+                "USING (SELECT ? AS dn FROM DUAL) source ON (target.dn = source.dn) " +
+                "WHEN MATCHED THEN UPDATE SET " + updates +
+                " WHEN NOT MATCHED THEN INSERT (" + columns + ") VALUES (" + placeholders + ")";
+    }
+
+    private String buildInsertOrUpdateOracle(Map<String, String> columnValues) {
+        StringBuilder columns = new StringBuilder();
+        StringBuilder placeholders = new StringBuilder();
+        StringBuilder updates = new StringBuilder();
+
+        for (String col : columnValues.keySet()) {
+            if (columns.length() > 0) {
+                columns.append(", ");
+                placeholders.append(", ");
+            }
+            columns.append(col);
+            placeholders.append("?");
+
+            if (!"dn".equalsIgnoreCase(col)) {
+                if (updates.length() > 0) updates.append(", ");
+                updates.append(col).append(" = ?");
+            }
+        }
+
+        return "MERGE INTO ldap_entries target " +
+                "USING (SELECT ? AS dn FROM dual) source ON (target.dn = source.dn) " +
+                "WHEN MATCHED THEN UPDATE SET " + updates +
+                " WHEN NOT MATCHED THEN INSERT (" + columns + ") VALUES (" + placeholders + ")";
+    }
+
 
 
     private Map<String, Object> getDbConfigFromLdap(String systemName) throws Exception {
@@ -252,7 +363,27 @@ public class SyncExecuteService {
             hikari.setJdbcUrl(dbUrl);
             hikari.setDriverClassName(extract(config.get("dbDriver")));
 
-        }else {
+        }else if ("tibero".equals(dbType)) {
+            dbUrl = "jdbc:tibero:thin:@" +
+                    extract(config.get("dbHost")) + ":" +
+                    extract(config.get("dbPort")) + ":" +
+                    extract(config.get("dbName"));
+
+            hikari.setJdbcUrl(dbUrl);
+            hikari.setUsername(extract(config.get("dbUser")));
+            hikari.setPassword(extract(config.get("dbPassword")));
+            hikari.setDriverClassName("com.tmax.tibero.jdbc.TbDriver");
+        }else if ("oracle".equals(dbType)) {
+            dbUrl = "jdbc:oracle:thin:@" +
+                    extract(config.get("dbHost")) + ":" +
+                    extract(config.get("dbPort")) + ":" +
+                    extract(config.get("dbName"));
+
+            hikari.setJdbcUrl(dbUrl);
+            hikari.setUsername(extract(config.get("dbUser")));
+            hikari.setPassword(extract(config.get("dbPassword")));
+            hikari.setDriverClassName("oracle.jdbc.OracleDriver");
+        } else {
             dbUrl = "jdbc:" + dbType + "://" +
                     extract(config.get("dbHost")) + ":" +
                     extract(config.get("dbPort")) + "/" +

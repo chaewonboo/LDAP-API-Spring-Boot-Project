@@ -49,9 +49,17 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
 	implementation 'org.mariadb.jdbc:mariadb-java-client:3.1.4'
 
-
 	// Cubrid Test
 	implementation 'cubrid:cubrid-jdbc:11.3.0.0047'
+
+	// PostgreSQL Test
+	implementation 'org.postgresql:postgresql:42.7.1'
+
+	// Tibero7 Test
+	implementation files('libs/tibero7-jdbc.jar')
+
+	// Oracle DB Test
+	implementation 'com.oracle.database.jdbc:ojdbc11:21.14.0.0'
 }
 
 tasks.named('test') {
