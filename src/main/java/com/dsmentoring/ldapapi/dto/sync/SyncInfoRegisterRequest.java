@@ -19,23 +19,17 @@ public class SyncInfoRegisterRequest {
     private Boolean isActive;
 
     // 추가: DB 연결 정보 필드 -> application.properties에서 정보 삭제 후 동적으로 데이터 저장
-    @NotNull(message = "DB 호스트는 필수입니다.")
+
+    // DB 연결 정보인 경우
     private String dbHost;
-
-    @NotNull(message = "DB 포트는 필수입니다.")
     private String dbPort;
-
-    @NotNull(message = "DB 이름은 필수입니다.")
     private String dbName;
-
-    @NotNull(message = "DB 사용자명은 필수입니다.")
     private String dbUser;
-
-    @NotNull(message = "DB 비밀번호는 필수입니다.")
     private String dbPassword;
-
-    @NotNull(message = "DB 드라이버는 필수입니다.")
     private String dbDriver;
+
+    // LDAP 연결 정보인 경우
+    private String targetBaseDn;
 
     // Getter & Setter
     public String getSystemName() { return systemName; }
@@ -70,5 +64,8 @@ public class SyncInfoRegisterRequest {
 
     public String getDbDriver() { return dbDriver; }
     public void setDbDriver(String dbDriver) { this.dbDriver = dbDriver; }
+
+    public String getTargetBaseDn() { return targetBaseDn; }
+    public void setTargetBaseDn(String targetBaseDn) { this.targetBaseDn = targetBaseDn; }
 
 }

@@ -11,6 +11,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.*;
+import com.unboundid.ldap.sdk.*;
+import java.security.MessageDigest;
+import java.util.Base64;
 
 @Service
 public class SyncExecuteService {
@@ -22,14 +25,22 @@ public class SyncExecuteService {
     // 2. 실제 Run Controller 에서 실행하는 함수
     public String syncToDatabase(String systemName) throws Exception {
         Map<String, Object> dbConfig = getDbConfigFromLdap(systemName);
+
+        // cubrid와 mariadb에 따라 다른 타입의 db 정보 가져오게 설정
+        String dbType = extract(dbConfig.get("dbType")).toLowerCase();
+
+        if ("ldap".equals(dbType)) {
+            // DB 객체가 미리 생성되지 않도록 LDAP의 경우 앞에서 예외처리 진행
+            return syncToLdapServer(systemName, dbConfig);
+        }
+
         Map<String, String> mapping = getAttributeMappingFromLdap(systemName);
 
         if (dbConfig == null || mapping == null) {
             throw new IllegalArgumentException("LDAP에서 DB 설정 또는 매핑 정보를 찾을 수 없습니다: " + systemName);
         }
 
-        // cubrid와 mariadb에 따라 다른 타입의 db 정보 가져오게 설정
-        String dbType = extract(dbConfig.get("dbType")).toLowerCase();
+
 
         HikariDataSource dataSource = createDataSource(dbConfig);
         List<Map<String, Object>> entries = getLdapEntries();
@@ -233,7 +244,7 @@ public class SyncExecuteService {
                 columns.append(", ");
                 placeholders.append(", ");
             }
-            columns.append("\"").append(col).append("\""); // ✅ PostgreSQL은 컬럼명 큰따옴표로 감싸야 함
+            columns.append("\"").append(col).append("\""); // PostgreSQL은 컬럼명 큰따옴표로 감싸야 함
             placeholders.append("?");
 
             if (!"dn".equalsIgnoreCase(col)) {
@@ -296,6 +307,102 @@ public class SyncExecuteService {
                 " WHEN NOT MATCHED THEN INSERT (" + columns + ") VALUES (" + placeholders + ")";
     }
 
+    private String syncToLdapServer(String systemName, Map<String, Object> config) throws Exception {
+        List<Map<String, Object>> entries = getLdapEntries();
+        LDAPConnection targetConn = createTargetLdapConnection(config);
+        String targetBaseDn = extract(config.get("targetBaseDn"));
+
+        int count = 0;
+        for (Map<String, Object> entry : entries) {
+            String dn = extract(entry.get("dn"));
+            if (dn.equalsIgnoreCase(targetBaseDn)) {
+                continue;
+            }
+
+            if (dn.toLowerCase().contains("ou=syncconfigs")) {
+                System.out.println("제외된 DN: " + dn);
+                continue;
+            }
+
+            Map<String, Object> attrs = (Map<String, Object>) entry.get("attributes");
+
+            Entry newEntry = new Entry(dn);
+            for (Map.Entry<String, Object> attr : attrs.entrySet()) {
+                String key = attr.getKey();
+                Object val = attr.getValue();
+
+                if ("userPassword".equalsIgnoreCase(key)) {
+                    String rawPw = null;
+                    if (val instanceof String) {
+                        rawPw = (String) val;
+                    } else if (val instanceof List<?>) {
+                        List<?> list = (List<?>) val;
+                        if (!list.isEmpty()) rawPw = list.get(0).toString();
+                    }
+
+                    if (rawPw != null) {
+                        // 사전 인코딩된 값이면 제거하고 재해싱
+                        if (rawPw.startsWith("{")) {
+                            System.out.println("⚠️ 사전 인코딩된 비밀번호 감지됨 → 무시하고 해싱 처리");
+                            rawPw = stripHash(rawPw); // {SSHA256}abc123 → abc123
+                        }
+                        newEntry.addAttribute("userPassword", hashSHA(rawPw));
+                    }
+                } else {
+                    // 일반 속성 처리
+                    if (val instanceof List<?>) {
+                        List<String> strList = new ArrayList<>();
+                        for (Object o : (List<?>) val) {
+                            strList.add(String.valueOf(o));
+                        }
+                        newEntry.addAttribute(key, strList);
+                    } else if (val instanceof String) {
+                        newEntry.addAttribute(key, (String) val);
+                    }
+                }
+            }
+
+            try {
+                System.out.println(newEntry);
+                System.out.println("추가중 --------------------");
+                targetConn.add(newEntry);
+            } catch (LDAPException e) {
+                if (e.getResultCode() == ResultCode.ENTRY_ALREADY_EXISTS) {
+                    ModifyRequest modifyRequest = buildModifyRequest(newEntry);
+                    targetConn.modify(modifyRequest);
+                } else {
+                    System.out.println(e);
+                    throw e;
+                }
+            }
+
+            count++;
+        }
+
+        targetConn.close();
+        return "LDAP 간 동기화 완료: 총 " + count + "개의 entry 복사됨";
+    }
+
+    private String stripHash(String hashed) {
+        int idx = hashed.indexOf('}');
+        if (idx != -1) return hashed.substring(idx + 1);
+        return hashed;
+    }
+
+    private String hashSHA(String password) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-1");
+        byte[] digest = md.digest(password.getBytes("UTF-8"));
+        return "{SHA}" + Base64.getEncoder().encodeToString(digest);
+    }
+
+    private ModifyRequest buildModifyRequest(Entry newEntry) {
+        List<Modification> mods = new ArrayList<>();
+        for (Attribute attr : newEntry.getAttributes()) {
+            mods.add(new Modification(ModificationType.REPLACE, attr.getName(), attr.getValues()));
+        }
+        return new ModifyRequest(newEntry.getDN(), mods);
+    }
+
 
 
     private Map<String, Object> getDbConfigFromLdap(String systemName) throws Exception {
@@ -343,6 +450,17 @@ public class SyncExecuteService {
         searchRequest.setAttributesInput(List.of("*"));
 
         return ldapSearchEntryService.searchLdapEntries(searchRequest);
+    }
+
+
+    // LDAP2LDAP 연결용 createDataSource 코드를 대체함
+    private LDAPConnection createTargetLdapConnection(Map<String, Object> config) throws LDAPException {
+        return new LDAPConnection(
+                extract(config.get("dbHost")),
+                Integer.parseInt(extract(config.get("dbPort"))),
+                extract(config.get("dbUser")),
+                extract(config.get("dbPassword"))
+        );
     }
 
     private HikariDataSource createDataSource(Map<String, Object> config) {
