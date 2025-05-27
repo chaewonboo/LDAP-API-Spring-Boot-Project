@@ -2,13 +2,15 @@ package com.dsmentoring.ldapapi.dto.attribute;
 
 import jakarta.validation.constraints.NotNull;
 import java.util.List;
+import java.util.Map;
 
 public class LdapDeleteAttributeRequest {
+
     @NotNull(message = "DN cannot be null")
     private String dn;
 
     @NotNull(message = "Attributes cannot be null")
-    private List<String> attributes;
+    private List<Map<String, String>> attributes;
 
     // Getters and Setters
     public String getDn() {
@@ -19,11 +21,11 @@ public class LdapDeleteAttributeRequest {
         this.dn = dn;
     }
 
-    public List<String> getAttributes() {
+    public List<Map<String, String>> getAttributes() {
         return attributes;
     }
 
-    public void setAttributes(List<String> attributes) {
+    public void setAttributes(List<Map<String, String>> attributes) {
         this.attributes = attributes;
     }
 }
