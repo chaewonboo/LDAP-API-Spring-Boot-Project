@@ -10,11 +10,12 @@ import com.dsmentoring.ldapapi.dto.sync.SyncMapRegisterRequest;
 import com.dsmentoring.ldapapi.service.sync.SyncMapRegisterService;
 import com.dsmentoring.ldapapi.service.sync.SyncConfigUpdateService;
 import com.dsmentoring.ldapapi.dto.attribute.LdapReplaceAttributeRequest;
+import com.dsmentoring.ldapapi.dto.sync.SyncInitializeRequest;
+import com.dsmentoring.ldapapi.service.sync.SyncInitializeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
-
 
 import java.util.List;
 import java.util.Map;
@@ -40,6 +41,9 @@ public class LdapSyncController {
 
     @Autowired
     private SyncConfigUpdateService syncConfigUpdateService;
+
+    @Autowired
+    private SyncInitializeService syncInitializeService;
 
     @PostMapping("/register")
     public ResponseEntity<String> registerSync(@RequestBody SyncInfoRegisterRequest request) {
@@ -89,8 +93,19 @@ public class LdapSyncController {
     }
 
     @PostMapping("/update-config")
-    public ResponseEntity<String> updateAndResync(@RequestBody @Valid LdapReplaceAttributeRequest request) throws Exception {
+    public ResponseEntity<String> updateAndResync(@RequestBody @Valid LdapReplaceAttributeRequest request)
+            throws Exception {
         String result = syncConfigUpdateService.updateAndReschedule(request);
         return ResponseEntity.ok(result);
+    }
+
+    @PostMapping("/initialize")
+    public ResponseEntity<String> initializeSync(@RequestBody SyncInitializeRequest request) {
+        try {
+            String result = syncInitializeService.initializeSyncEntry(request.getDn());
+            return ResponseEntity.ok(result);
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("초기화 실패: " + e.getMessage());
+        }
     }
 }
