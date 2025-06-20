@@ -57,7 +57,6 @@ public class SyncInfoRegisterService {
         attributes.put("cron", List.of(request.getCron()));
         attributes.put("isActive", List.of(request.getIsActive().toString()));
         attributes.put("createdAt", List.of(now));
-        attributes.put("updatedAt", List.of(now));
         if ("ldap".equalsIgnoreCase(request.getDbType())) {
             if (request.getTargetBaseDn() == null || request.getTargetBaseDn().isBlank()) {
                 throw new IllegalArgumentException("LDAP 동기화는 targetBaseDn이 필요합니다.");

@@ -22,6 +22,9 @@ public class SyncExecuteService {
     @Autowired
     private LdapSearchEntryService ldapSearchEntryService;
 
+    @Autowired
+    private LDAPConnection ldapConnection;
+
     // 2. 실제 Run Controller 에서 실행하는 함수
     public String syncToDatabase(String systemName) throws Exception {
         Map<String, Object> dbConfig = getDbConfigFromLdap(systemName);
@@ -76,6 +79,10 @@ public class SyncExecuteService {
             int count = 0;
             for (Map<String, Object> entry : entries) {
                 Map<String, Object> attrs = (Map<String, Object>) entry.get("attributes");
+
+                attrs.remove("updatedAt");
+                attrs.remove("createdAt");
+
                 String dn = extract(entry.get("dn"));
 
                 Map<String, String> columnValues = new LinkedHashMap<>();
@@ -184,7 +191,7 @@ public class SyncExecuteService {
                     count++;
                 }
             }
-
+            updateSyncUpdatedAt(systemName);
             return "Sync 완료! 총 " + count + "개의 entry가 동기화되었고, 삭제된 DN 수: " + (entries.size() - count);
         } finally {
             dataSource.close();
@@ -397,7 +404,7 @@ public class SyncExecuteService {
 
             count++;
         }
-
+        updateSyncUpdatedAt(systemName);
         targetConn.close();
         return "LDAP 간 동기화 완료: 총 " + count + "개의 entry 복사됨";
     }
@@ -468,7 +475,14 @@ public class SyncExecuteService {
         searchRequest.setSearchFilter("(objectClass=*)");
         searchRequest.setAttributesInput(List.of("*"));
 
-        return ldapSearchEntryService.searchLdapEntries(searchRequest);
+        List<Map<String, Object>> all = ldapSearchEntryService.searchLdapEntries(searchRequest);
+
+        return all.stream()
+                .filter(e -> {
+                    String dn = String.valueOf(e.get("dn")).toLowerCase();
+                    return !dn.contains("ou=syncconfigs");
+                })
+                .toList();
     }
 
     // LDAP2LDAP 연결용 createDataSource 코드를 대체함
@@ -555,5 +569,16 @@ public class SyncExecuteService {
             return String.join(",", stringList);
         }
         return null;
+    }
+
+    private void updateSyncUpdatedAt(String systemName) throws LDAPException {
+        String dn = "system=싱크정보,systemName=" + systemName + ",ou=syncConfigs,o=dsmentoring";
+        String now = java.time.LocalDateTime.now().toString();
+
+        Modification mod = new Modification(ModificationType.REPLACE, "updatedAt", now);
+        ModifyRequest modifyRequest = new ModifyRequest(dn, mod);
+
+        ldapConnection.modify(modifyRequest);
+        System.out.println("updatedAt 수정 완료: " + now);
     }
 }

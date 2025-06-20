@@ -6,7 +6,6 @@ import com.dsmentoring.ldapapi.service.entry.LdapAddEntryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.*;
 
 @Service
@@ -35,10 +34,6 @@ public class SyncMapRegisterService {
         for (Map.Entry<String, String> map : request.getMappingAttributes().entrySet()) {
             attributes.put(map.getKey(), List.of(map.getValue()));
         }
-
-        String now = LocalDateTime.now().toString();
-        attributes.put("createdAt", List.of(now));
-        attributes.put("updatedAt", List.of(now));
 
         // RDN에 사용된 attribute도 반드시 포함 (예: userMap=매핑정보)
         attributes.put(request.getMapType(), List.of("매핑정보"));
