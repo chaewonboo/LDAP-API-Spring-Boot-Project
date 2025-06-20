@@ -20,7 +20,7 @@ public class SyncSearchService {
         request.setSearchBase("ou=syncConfigs,o=dsmentoring");
         request.setSearchFilter("(objectClass=syncConfig)");
 
-        // ✅ DB 연결 정보도 포함하여 검색하도록 수정
+        // DB 연결 정보도 포함하여 검색하도록 수정
         request.setAttributesInput(List.of(
                 "systemName", "dbType", "dbVersion", "cron", "isActive",
                 "createdAt", "updatedAt", // 기존 필드

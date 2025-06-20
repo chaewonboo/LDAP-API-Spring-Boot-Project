@@ -19,7 +19,7 @@ public class SyncMapRegisterService {
         String parentDn = "systemName=" + request.getSystemName() + ",ou=syncConfigs,o=dsmentoring";
         String entryDn = request.getMapType() + "=매핑정보," + parentDn;
 
-        // ✅ mapType에 따라 objectClass 매핑
+        // mapType에 따라 objectClass 매핑
         String objectClass;
         switch (request.getMapType()) {
             case "userMap" -> objectClass = "syncUserMapObject";
@@ -29,7 +29,7 @@ public class SyncMapRegisterService {
 
         LdapAddEntryRequest entryRequest = new LdapAddEntryRequest();
         entryRequest.setDistinguishedName(entryDn);
-        entryRequest.setObjectClassInput(List.of("top", objectClass)); // ✅ 수정된 objectClass
+        entryRequest.setObjectClassInput(List.of("top", objectClass)); // 수정된 objectClass
 
         Map<String, List<String>> attributes = new HashMap<>();
         for (Map.Entry<String, String> map : request.getMappingAttributes().entrySet()) {
@@ -40,7 +40,7 @@ public class SyncMapRegisterService {
         attributes.put("createdAt", List.of(now));
         attributes.put("updatedAt", List.of(now));
 
-        // ✅ RDN에 사용된 attribute도 반드시 포함 (예: userMap=매핑정보)
+        // RDN에 사용된 attribute도 반드시 포함 (예: userMap=매핑정보)
         attributes.put(request.getMapType(), List.of("매핑정보"));
         attributes.put("systemName", List.of(request.getSystemName()));
 

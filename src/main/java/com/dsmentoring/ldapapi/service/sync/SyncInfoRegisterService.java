@@ -43,7 +43,6 @@ public class SyncInfoRegisterService {
         String resultMain = ldapAddEntryService.addLdapEntry(entryRequest);
         // 여기까지 하면 "systemName=정부디렉토리,ou=syncConfigs,o=dsmentoring" 생성됨
 
-
         // 3. 매핑 정보 Entry 등록 → systemMapping=정부디렉토리,ou=syncMapping,o=dsmentoring
 
         String mappingDn = "system=싱크정보" + "," + mainDn;
@@ -59,7 +58,7 @@ public class SyncInfoRegisterService {
         attributes.put("isActive", List.of(request.getIsActive().toString()));
         attributes.put("createdAt", List.of(now));
         attributes.put("updatedAt", List.of(now));
-        if("ldap".equalsIgnoreCase(request.getDbType())){
+        if ("ldap".equalsIgnoreCase(request.getDbType())) {
             if (request.getTargetBaseDn() == null || request.getTargetBaseDn().isBlank()) {
                 throw new IllegalArgumentException("LDAP 동기화는 targetBaseDn이 필요합니다.");
             }
@@ -68,7 +67,7 @@ public class SyncInfoRegisterService {
             attributes.put("dbPort", List.of(request.getDbPort()));
             attributes.put("dbUser", List.of(request.getDbUser()));
             attributes.put("dbPassword", List.of(request.getDbPassword()));
-        }else{
+        } else {
             if (request.getDbVersion() != null) {
                 attributes.put("dbVersion", List.of(request.getDbVersion()));
             }
@@ -79,7 +78,6 @@ public class SyncInfoRegisterService {
             attributes.put("dbPassword", List.of(request.getDbPassword()));
             attributes.put("dbDriver", List.of(request.getDbDriver()));
         }
-
 
         systemRequest.setAttributeValue(attributes);
         String resultSystem = ldapAddEntryService.addLdapEntry(systemRequest);

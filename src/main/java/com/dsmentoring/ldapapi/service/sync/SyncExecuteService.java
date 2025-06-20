@@ -40,8 +40,6 @@ public class SyncExecuteService {
             throw new IllegalArgumentException("LDAP에서 DB 설정 또는 매핑 정보를 찾을 수 없습니다: " + systemName);
         }
 
-
-
         HikariDataSource dataSource = createDataSource(dbConfig);
         List<Map<String, Object>> entries = getLdapEntries();
 
@@ -65,7 +63,8 @@ public class SyncExecuteService {
                 }
 
                 for (String dn : dnToDelete) {
-                    try (PreparedStatement deleteStmt = conn.prepareStatement("DELETE FROM ldap_entries WHERE dn = ?")) {
+                    try (PreparedStatement deleteStmt = conn
+                            .prepareStatement("DELETE FROM ldap_entries WHERE dn = ?")) {
                         deleteStmt.setString(1, dn);
                         deleteStmt.executeUpdate();
                     }
@@ -93,6 +92,20 @@ public class SyncExecuteService {
                     }
                 }
 
+                // other_attribute 처리
+                Map<String, Object> otherAttrs = new LinkedHashMap<>();
+                for (Map.Entry<String, Object> attrEntry : attrs.entrySet()) {
+                    String ldapAttr = attrEntry.getKey();
+                    if (!mapping.containsKey(ldapAttr) && !"objectClass".equalsIgnoreCase(ldapAttr)) {
+                        otherAttrs.put(ldapAttr, attrEntry.getValue());
+                    }
+                }
+
+                if (!otherAttrs.isEmpty()) {
+                    String otherJson = new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(otherAttrs);
+                    columnValues.put("other_attributes", otherJson);
+                }
+
                 String sql;
                 if ("mariadb".equals(dbType)) {
                     sql = buildInsertOrUpdateMariaDB(columnValues);
@@ -104,8 +117,7 @@ public class SyncExecuteService {
                     sql = buildInsertOrUpdateTibero(columnValues);
                 } else if ("oracle".equals(dbType)) {
                     sql = buildInsertOrUpdateOracle(columnValues);
-                }
-                else {
+                } else {
                     throw new IllegalArgumentException("지원하지 않는 DB 유형: " + dbType);
                 }
 
@@ -196,7 +208,8 @@ public class SyncExecuteService {
             placeholders.append("?");
 
             if (!"dn".equalsIgnoreCase(col)) {
-                if (updates.length() > 0) updates.append(", ");
+                if (updates.length() > 0)
+                    updates.append(", ");
                 updates.append("`").append(col).append("`=VALUES(`").append(col).append("`)");
             }
         }
@@ -210,14 +223,16 @@ public class SyncExecuteService {
         StringBuilder sql = new StringBuilder();
 
         // 1. MERGE 기본 구문
-        sql.append("MERGE INTO ldap_entries target USING (SELECT ? AS dn FROM db_root) source ON target.dn = source.dn ");
+        sql.append(
+                "MERGE INTO ldap_entries target USING (SELECT ? AS dn FROM db_root) source ON target.dn = source.dn ");
 
         // 2. UPDATE 구문
         sql.append("WHEN MATCHED THEN UPDATE SET ");
         boolean first = true;
         for (String col : columnValues.keySet()) {
             if (!col.equalsIgnoreCase("dn")) {
-                if (!first) sql.append(", ");
+                if (!first)
+                    sql.append(", ");
                 sql.append(col).append(" = ?");
                 first = false;
             }
@@ -248,7 +263,8 @@ public class SyncExecuteService {
             placeholders.append("?");
 
             if (!"dn".equalsIgnoreCase(col)) {
-                if (updates.length() > 0) updates.append(", ");
+                if (updates.length() > 0)
+                    updates.append(", ");
                 updates.append("\"").append(col).append("\"=EXCLUDED.").append("\"").append(col).append("\"");
             }
         }
@@ -271,7 +287,8 @@ public class SyncExecuteService {
             placeholders.append("?");
 
             if (!"dn".equalsIgnoreCase(col)) {
-                if (updates.length() > 0) updates.append(", ");
+                if (updates.length() > 0)
+                    updates.append(", ");
                 updates.append(col).append(" = ?");
             }
         }
@@ -296,7 +313,8 @@ public class SyncExecuteService {
             placeholders.append("?");
 
             if (!"dn".equalsIgnoreCase(col)) {
-                if (updates.length() > 0) updates.append(", ");
+                if (updates.length() > 0)
+                    updates.append(", ");
                 updates.append(col).append(" = ?");
             }
         }
@@ -337,7 +355,8 @@ public class SyncExecuteService {
                         rawPw = (String) val;
                     } else if (val instanceof List<?>) {
                         List<?> list = (List<?>) val;
-                        if (!list.isEmpty()) rawPw = list.get(0).toString();
+                        if (!list.isEmpty())
+                            rawPw = list.get(0).toString();
                     }
 
                     if (rawPw != null) {
@@ -385,7 +404,8 @@ public class SyncExecuteService {
 
     private String stripHash(String hashed) {
         int idx = hashed.indexOf('}');
-        if (idx != -1) return hashed.substring(idx + 1);
+        if (idx != -1)
+            return hashed.substring(idx + 1);
         return hashed;
     }
 
@@ -403,21 +423,20 @@ public class SyncExecuteService {
         return new ModifyRequest(newEntry.getDN(), mods);
     }
 
-
-
     private Map<String, Object> getDbConfigFromLdap(String systemName) throws Exception {
         // 3. 현재로는 고정된 o=dsmentoring을 받음 추후 이부분을 수정, ou=syncConfigs는 괜찮은듯
         return getAttributesFromDn("system=싱크정보,systemName=" + systemName + ",ou=syncConfigs,o=dsmentoring");
     }
 
     private Map<String, String> getAttributeMappingFromLdap(String systemName) throws Exception {
-        Map<String, Object> attrs = getAttributesFromDn("userMap=매핑정보,systemName=" + systemName + ",ou=syncConfigs,o=dsmentoring");
-        if (attrs == null) return null;
+        Map<String, Object> attrs = getAttributesFromDn(
+                "userMap=매핑정보,systemName=" + systemName + ",ou=syncConfigs,o=dsmentoring");
+        if (attrs == null)
+            return null;
 
         Map<String, String> result = new LinkedHashMap<>();
         Set<String> ignoreKeys = Set.of(
-                "objectClass", "createdAt", "updatedAt", "systemMapping", "systemName", "userMap", "orgMap"
-        );
+                "objectClass", "createdAt", "updatedAt", "systemMapping", "systemName", "userMap", "orgMap");
 
         for (Map.Entry<String, Object> entry : attrs.entrySet()) {
             String key = entry.getKey();
@@ -452,15 +471,13 @@ public class SyncExecuteService {
         return ldapSearchEntryService.searchLdapEntries(searchRequest);
     }
 
-
     // LDAP2LDAP 연결용 createDataSource 코드를 대체함
     private LDAPConnection createTargetLdapConnection(Map<String, Object> config) throws LDAPException {
         return new LDAPConnection(
                 extract(config.get("dbHost")),
                 Integer.parseInt(extract(config.get("dbPort"))),
                 extract(config.get("dbUser")),
-                extract(config.get("dbPassword"))
-        );
+                extract(config.get("dbPassword")));
     }
 
     private HikariDataSource createDataSource(Map<String, Object> config) {
@@ -481,7 +498,7 @@ public class SyncExecuteService {
             hikari.setJdbcUrl(dbUrl);
             hikari.setDriverClassName(extract(config.get("dbDriver")));
 
-        }else if ("tibero".equals(dbType)) {
+        } else if ("tibero".equals(dbType)) {
             dbUrl = "jdbc:tibero:thin:@" +
                     extract(config.get("dbHost")) + ":" +
                     extract(config.get("dbPort")) + ":" +
@@ -491,7 +508,7 @@ public class SyncExecuteService {
             hikari.setUsername(extract(config.get("dbUser")));
             hikari.setPassword(extract(config.get("dbPassword")));
             hikari.setDriverClassName("com.tmax.tibero.jdbc.TbDriver");
-        }else if ("oracle".equals(dbType)) {
+        } else if ("oracle".equals(dbType)) {
             dbUrl = "jdbc:oracle:thin:@" +
                     extract(config.get("dbHost")) + ":" +
                     extract(config.get("dbPort")) + ":" +
@@ -519,13 +536,16 @@ public class SyncExecuteService {
     }
 
     private String extract(Object value) {
-        if (value instanceof String) return (String) value;
-        if (value instanceof List<?>) return String.join(",", (List<String>) value);
+        if (value instanceof String)
+            return (String) value;
+        if (value instanceof List<?>)
+            return String.join(",", (List<String>) value);
         return null;
     }
 
     private String extractList(Object value) {
-        if (value instanceof String) return (String) value;
+        if (value instanceof String)
+            return (String) value;
         if (value instanceof List<?>) {
             List<?> list = (List<?>) value;
             List<String> stringList = new ArrayList<>();
