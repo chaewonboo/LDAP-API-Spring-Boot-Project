@@ -1,0 +1,337 @@
+2025-06-20 16:02:31 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.2.Final
+2025-06-20 16:02:31 [main] INFO  c.d.ldapapi.LdapApiApplication - Starting LdapApiApplication using Java 21.0.7 with PID 1038160 (/opt/wbchae/LdapAPI/build/classes/java/main started by chaewonboo in /opt/wbchae/LdapAPI)
+2025-06-20 16:02:31 [main] INFO  c.d.ldapapi.LdapApiApplication - No active profile set, falling back to 1 default profile: "default"
+2025-06-20 16:02:32 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-06-20 16:02:32 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2025-06-20 16:02:32 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-06-20 16:02:32 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.34]
+2025-06-20 16:02:32 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-06-20 16:02:32 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 996 ms
+2025-06-20 16:02:32 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+2025-06-20 16:02:32 [main] INFO  org.quartz.simpl.SimpleThreadPool - Job execution threads will use class loader of thread: main
+2025-06-20 16:02:32 [main] INFO  o.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+2025-06-20 16:02:32 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+2025-06-20 16:02:32 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+2025-06-20 16:02:32 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'DefaultQuartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+2025-06-20 16:02:32 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'DefaultQuartzScheduler' initialized from default resource file in Quartz package: 'quartz.properties'
+2025-06-20 16:02:32 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+2025-06-20 16:02:32 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: com.dsmentoring.ldapapi.config.QuartzConfig$1@72028a45
+2025-06-20 16:02:32 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED started.
+2025-06-20 16:02:32 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+2025-06-20 16:02:32 [main] INFO  o.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+2025-06-20 16:02:32 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+2025-06-20 16:02:32 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+2025-06-20 16:02:32 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'SyncScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+2025-06-20 16:02:32 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'SyncScheduler' initialized from an externally provided properties instance.
+2025-06-20 16:02:32 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+2025-06-20 16:02:32 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@5bf9ea6b
+2025-06-20 16:02:32 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: e0ca3627-087d-4a3b-8ee0-48bc83cda87b
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-06-20 16:02:32 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-06-20 16:02:32 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2025-06-20 16:02:32 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2025-06-20 16:02:32 [main] INFO  o.s.s.quartz.SchedulerFactoryBean - Starting Quartz Scheduler now
+2025-06-20 16:02:32 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED started.
+2025-06-20 16:02:32 [main] INFO  c.d.ldapapi.LdapApiApplication - Started LdapApiApplication in 2.126 seconds (process running for 2.54)
+2025-06-20 16:02:53 [http-nio-8080-exec-2] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-06-20 16:02:53 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-06-20 16:02:53 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-06-20 16:03:16 [http-nio-8080-exec-10] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-06-20 16:03:16 [http-nio-8080-exec-10] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-06-20 16:03:21 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+2025-06-20 16:03:21 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+2025-06-20 16:07:41 [http-nio-8080-exec-5] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown initiated...
+2025-06-20 16:07:41 [http-nio-8080-exec-5] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown completed.
+2025-06-20 16:09:16 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED paused.
+2025-06-20 16:09:16 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-06-20 16:09:16 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-06-20 16:09:16 [SpringApplicationShutdownHook] INFO  o.s.s.quartz.SchedulerFactoryBean - Shutting down Quartz Scheduler
+2025-06-20 16:09:16 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED shutting down.
+2025-06-20 16:09:16 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED paused.
+2025-06-20 16:09:16 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED shutdown complete.
+2025-06-20 16:09:16 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED shutting down.
+2025-06-20 16:09:16 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED paused.
+2025-06-20 16:09:16 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED shutdown complete.
+2025-06-20 16:10:00 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.2.Final
+2025-06-20 16:10:00 [main] INFO  c.d.ldapapi.LdapApiApplication - Starting LdapApiApplication using Java 21.0.7 with PID 1039942 (/opt/wbchae/LdapAPI/build/classes/java/main started by chaewonboo in /opt/wbchae/LdapAPI)
+2025-06-20 16:10:00 [main] INFO  c.d.ldapapi.LdapApiApplication - No active profile set, falling back to 1 default profile: "default"
+2025-06-20 16:10:02 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-06-20 16:10:02 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2025-06-20 16:10:02 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-06-20 16:10:02 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.34]
+2025-06-20 16:10:02 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-06-20 16:10:02 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1417 ms
+2025-06-20 16:10:02 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+2025-06-20 16:10:02 [main] INFO  org.quartz.simpl.SimpleThreadPool - Job execution threads will use class loader of thread: main
+2025-06-20 16:10:02 [main] INFO  o.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+2025-06-20 16:10:02 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+2025-06-20 16:10:02 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+2025-06-20 16:10:02 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'DefaultQuartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+2025-06-20 16:10:02 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'DefaultQuartzScheduler' initialized from default resource file in Quartz package: 'quartz.properties'
+2025-06-20 16:10:02 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+2025-06-20 16:10:02 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: com.dsmentoring.ldapapi.config.QuartzConfig$1@1f71194d
+2025-06-20 16:10:02 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED started.
+2025-06-20 16:10:02 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+2025-06-20 16:10:02 [main] INFO  o.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+2025-06-20 16:10:02 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+2025-06-20 16:10:02 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+2025-06-20 16:10:02 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'SyncScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+2025-06-20 16:10:02 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'SyncScheduler' initialized from an externally provided properties instance.
+2025-06-20 16:10:02 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+2025-06-20 16:10:02 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@79afa369
+2025-06-20 16:10:02 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 7b1ca323-336a-43a3-814b-3e75e7b4ea1b
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-06-20 16:10:02 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-06-20 16:10:03 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2025-06-20 16:10:03 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2025-06-20 16:10:03 [main] INFO  o.s.s.quartz.SchedulerFactoryBean - Starting Quartz Scheduler now
+2025-06-20 16:10:03 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED started.
+2025-06-20 16:10:03 [main] INFO  c.d.ldapapi.LdapApiApplication - Started LdapApiApplication in 2.69 seconds (process running for 3.077)
+2025-06-20 16:10:08 [http-nio-8080-exec-3] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-06-20 16:10:08 [http-nio-8080-exec-3] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-06-20 16:10:08 [http-nio-8080-exec-3] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-06-20 16:10:13 [http-nio-8080-exec-10] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-06-20 16:10:13 [http-nio-8080-exec-10] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-06-20 16:17:49 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED paused.
+2025-06-20 16:17:49 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-06-20 16:17:49 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-06-20 16:17:49 [SpringApplicationShutdownHook] INFO  o.s.s.quartz.SchedulerFactoryBean - Shutting down Quartz Scheduler
+2025-06-20 16:17:49 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED shutting down.
+2025-06-20 16:17:49 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED paused.
+2025-06-20 16:17:49 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED shutdown complete.
+2025-06-20 16:17:49 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED shutting down.
+2025-06-20 16:17:49 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED paused.
+2025-06-20 16:17:49 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED shutdown complete.
+2025-06-20 16:18:36 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.2.Final
+2025-06-20 16:18:36 [main] INFO  c.d.ldapapi.LdapApiApplication - Starting LdapApiApplication using Java 21.0.7 with PID 1042149 (/opt/wbchae/LdapAPI/build/classes/java/main started by chaewonboo in /opt/wbchae/LdapAPI)
+2025-06-20 16:18:36 [main] INFO  c.d.ldapapi.LdapApiApplication - No active profile set, falling back to 1 default profile: "default"
+2025-06-20 16:18:37 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-06-20 16:18:37 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2025-06-20 16:18:37 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-06-20 16:18:37 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.34]
+2025-06-20 16:18:37 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-06-20 16:18:37 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 705 ms
+2025-06-20 16:18:37 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+2025-06-20 16:18:37 [main] INFO  org.quartz.simpl.SimpleThreadPool - Job execution threads will use class loader of thread: main
+2025-06-20 16:18:37 [main] INFO  o.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+2025-06-20 16:18:37 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+2025-06-20 16:18:37 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+2025-06-20 16:18:37 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'DefaultQuartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+2025-06-20 16:18:37 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'DefaultQuartzScheduler' initialized from default resource file in Quartz package: 'quartz.properties'
+2025-06-20 16:18:37 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+2025-06-20 16:18:37 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: com.dsmentoring.ldapapi.config.QuartzConfig$1@498a612d
+2025-06-20 16:18:37 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED started.
+2025-06-20 16:18:37 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+2025-06-20 16:18:37 [main] INFO  o.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+2025-06-20 16:18:37 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+2025-06-20 16:18:37 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+2025-06-20 16:18:37 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'SyncScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+2025-06-20 16:18:37 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'SyncScheduler' initialized from an externally provided properties instance.
+2025-06-20 16:18:37 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+2025-06-20 16:18:37 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@4525e9e8
+2025-06-20 16:18:37 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: fc7a69c5-04b3-481a-ba69-bd85337f6ae7
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-06-20 16:18:37 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-06-20 16:18:38 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2025-06-20 16:18:38 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2025-06-20 16:18:38 [main] INFO  o.s.s.quartz.SchedulerFactoryBean - Starting Quartz Scheduler now
+2025-06-20 16:18:38 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED started.
+2025-06-20 16:18:38 [main] INFO  c.d.ldapapi.LdapApiApplication - Started LdapApiApplication in 1.619 seconds (process running for 2.028)
+2025-06-20 16:19:26 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-06-20 16:19:26 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-06-20 16:19:26 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-06-20 16:19:32 [http-nio-8080-exec-10] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-06-20 16:19:32 [http-nio-8080-exec-10] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-06-20 16:19:32 [http-nio-8080-exec-10] INFO  c.d.l.controller.LdapSyncController - [정부디렉토리2] runSync 실행 결과: 즉시 실행 + 스케줄 등록 완료!
+2025-06-20 16:20:57 [http-nio-8080-exec-6] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown initiated...
+2025-06-20 16:20:57 [http-nio-8080-exec-6] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown completed.
+2025-06-20 16:20:57 [http-nio-8080-exec-6] INFO  c.d.l.controller.LdapSyncController - [정부디렉토리2] runSync 실행 결과: 즉시 실행 + 스케줄 등록 완료!
+2025-06-20 16:23:23 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED paused.
+2025-06-20 16:23:23 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-06-20 16:23:23 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-06-20 16:23:23 [SpringApplicationShutdownHook] INFO  o.s.s.quartz.SchedulerFactoryBean - Shutting down Quartz Scheduler
+2025-06-20 16:23:23 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED shutting down.
+2025-06-20 16:23:23 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED paused.
+2025-06-20 16:23:23 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED shutdown complete.
+2025-06-20 16:23:23 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED shutting down.
+2025-06-20 16:23:23 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED paused.
+2025-06-20 16:23:23 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED shutdown complete.
+2025-06-20 16:23:35 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.2.Final
+2025-06-20 16:23:35 [main] INFO  c.d.ldapapi.LdapApiApplication - Starting LdapApiApplication using Java 21.0.7 with PID 1043361 (/opt/wbchae/LdapAPI/build/classes/java/main started by chaewonboo in /opt/wbchae/LdapAPI)
+2025-06-20 16:23:35 [main] INFO  c.d.ldapapi.LdapApiApplication - No active profile set, falling back to 1 default profile: "default"
+2025-06-20 16:23:36 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-06-20 16:23:36 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2025-06-20 16:23:36 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-06-20 16:23:36 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.34]
+2025-06-20 16:23:36 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-06-20 16:23:36 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 757 ms
+2025-06-20 16:23:36 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+2025-06-20 16:23:36 [main] INFO  org.quartz.simpl.SimpleThreadPool - Job execution threads will use class loader of thread: main
+2025-06-20 16:23:36 [main] INFO  o.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+2025-06-20 16:23:36 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+2025-06-20 16:23:36 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+2025-06-20 16:23:36 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'DefaultQuartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+2025-06-20 16:23:36 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'DefaultQuartzScheduler' initialized from default resource file in Quartz package: 'quartz.properties'
+2025-06-20 16:23:36 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+2025-06-20 16:23:36 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: com.dsmentoring.ldapapi.config.QuartzConfig$1@6c17c0f8
+2025-06-20 16:23:36 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED started.
+2025-06-20 16:23:36 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+2025-06-20 16:23:36 [main] INFO  o.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+2025-06-20 16:23:36 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+2025-06-20 16:23:36 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+2025-06-20 16:23:36 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'SyncScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+2025-06-20 16:23:36 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'SyncScheduler' initialized from an externally provided properties instance.
+2025-06-20 16:23:36 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+2025-06-20 16:23:36 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@261de205
+2025-06-20 16:23:36 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: a7839221-d752-4bad-87db-6b48aecd7713
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-06-20 16:23:36 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-06-20 16:23:36 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2025-06-20 16:23:36 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2025-06-20 16:23:36 [main] INFO  o.s.s.quartz.SchedulerFactoryBean - Starting Quartz Scheduler now
+2025-06-20 16:23:36 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED started.
+2025-06-20 16:23:36 [main] INFO  c.d.ldapapi.LdapApiApplication - Started LdapApiApplication in 1.906 seconds (process running for 2.636)
+2025-06-20 16:23:43 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-06-20 16:23:43 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-06-20 16:23:43 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-06-20 16:23:52 [http-nio-8080-exec-10] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-06-20 16:23:52 [http-nio-8080-exec-10] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-06-20 16:23:52 [http-nio-8080-exec-10] INFO  c.d.l.controller.LdapSyncController - [정부디렉토리2] runSync 실행 결과: 즉시 실행 + 스케줄 등록 완료!
+2025-06-20 16:29:51 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED paused.
+2025-06-20 16:29:51 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-06-20 16:29:51 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-06-20 16:29:51 [SpringApplicationShutdownHook] INFO  o.s.s.quartz.SchedulerFactoryBean - Shutting down Quartz Scheduler
+2025-06-20 16:29:51 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED shutting down.
+2025-06-20 16:29:51 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED paused.
+2025-06-20 16:29:51 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED shutdown complete.
+2025-06-20 16:29:51 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED shutting down.
+2025-06-20 16:29:51 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED paused.
+2025-06-20 16:29:51 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED shutdown complete.
+2025-06-20 16:30:12 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.2.Final
+2025-06-20 16:30:12 [main] INFO  c.d.ldapapi.LdapApiApplication - Starting LdapApiApplication using Java 21.0.7 with PID 1045215 (/opt/wbchae/LdapAPI/build/classes/java/main started by chaewonboo in /opt/wbchae/LdapAPI)
+2025-06-20 16:30:12 [main] INFO  c.d.ldapapi.LdapApiApplication - No active profile set, falling back to 1 default profile: "default"
+2025-06-20 16:30:13 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-06-20 16:30:13 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2025-06-20 16:30:13 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-06-20 16:30:13 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.34]
+2025-06-20 16:30:13 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-06-20 16:30:13 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 743 ms
+2025-06-20 16:30:13 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+2025-06-20 16:30:13 [main] INFO  org.quartz.simpl.SimpleThreadPool - Job execution threads will use class loader of thread: main
+2025-06-20 16:30:13 [main] INFO  o.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+2025-06-20 16:30:13 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+2025-06-20 16:30:13 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+2025-06-20 16:30:13 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'DefaultQuartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+2025-06-20 16:30:13 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'DefaultQuartzScheduler' initialized from default resource file in Quartz package: 'quartz.properties'
+2025-06-20 16:30:13 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+2025-06-20 16:30:13 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: com.dsmentoring.ldapapi.config.QuartzConfig$1@54af3cb9
+2025-06-20 16:30:13 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED started.
+2025-06-20 16:30:13 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+2025-06-20 16:30:13 [main] INFO  o.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+2025-06-20 16:30:13 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+2025-06-20 16:30:13 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+2025-06-20 16:30:13 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'SyncScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+2025-06-20 16:30:13 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'SyncScheduler' initialized from an externally provided properties instance.
+2025-06-20 16:30:13 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+2025-06-20 16:30:13 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@5c931134
+2025-06-20 16:30:13 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: ffcc8061-ce2b-4733-91dd-029e9fd8178c
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-06-20 16:30:13 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-06-20 16:30:14 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2025-06-20 16:30:14 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2025-06-20 16:30:14 [main] INFO  o.s.s.quartz.SchedulerFactoryBean - Starting Quartz Scheduler now
+2025-06-20 16:30:14 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler SyncScheduler_$_NON_CLUSTERED started.
+2025-06-20 16:30:14 [main] INFO  c.d.ldapapi.LdapApiApplication - Started LdapApiApplication in 1.653 seconds (process running for 2.051)
+2025-06-20 16:30:18 [http-nio-8080-exec-2] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-06-20 16:30:18 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-06-20 16:30:18 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms

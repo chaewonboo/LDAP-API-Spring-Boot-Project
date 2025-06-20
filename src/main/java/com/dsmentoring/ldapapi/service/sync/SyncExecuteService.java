@@ -15,6 +15,10 @@ import com.unboundid.ldap.sdk.*;
 import java.security.MessageDigest;
 import java.util.Base64;
 
+import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+import org.slf4j.MDC;
+
 @Service
 public class SyncExecuteService {
 
@@ -25,8 +29,12 @@ public class SyncExecuteService {
     @Autowired
     private LDAPConnection ldapConnection;
 
+    private static final Logger log = LoggerFactory.getLogger(SyncExecuteService.class);
+
     // 2. 실제 Run Controller 에서 실행하는 함수
     public String syncToDatabase(String systemName) throws Exception {
+
+        log.info("[{}] 동기화 시작", systemName);
         Map<String, Object> dbConfig = getDbConfigFromLdap(systemName);
 
         // cubrid와 mariadb에 따라 다른 타입의 db 정보 가져오게 설정
@@ -45,6 +53,7 @@ public class SyncExecuteService {
 
         HikariDataSource dataSource = createDataSource(dbConfig);
         List<Map<String, Object>> entries = getLdapEntries();
+        log.info("[{}] LDAP 엔트리 수: {}", systemName, entries.size());
 
         // LDAP에서 현재 존재하는 DN 리스트 확보
         Set<String> ldapDnSet = new HashSet<>();
@@ -72,6 +81,7 @@ public class SyncExecuteService {
                         deleteStmt.executeUpdate();
                     }
                 }
+                log.info("[{}] 삭제된 DN 수: {}", systemName, dnToDelete.size());
                 System.out.println("삭제된 DN 수: " + dnToDelete.size());
             }
 
@@ -191,8 +201,13 @@ public class SyncExecuteService {
                     count++;
                 }
             }
+            log.info("[{}] DB에 동기화된 entry 수: {}", systemName, count);
             updateSyncUpdatedAt(systemName);
+            log.info("[{}] Sync 완료 - 삽입/갱신: {}, 삭제: {}", systemName, count, (entries.size() - count));
             return "Sync 완료! 총 " + count + "개의 entry가 동기화되었고, 삭제된 DN 수: " + (entries.size() - count);
+        } catch (Exception e) {
+            log.error("[{}] 동기화 중 오류 발생", systemName, e);
+            throw e;
         } finally {
             dataSource.close();
         }
@@ -369,7 +384,7 @@ public class SyncExecuteService {
                     if (rawPw != null) {
                         // 사전 인코딩된 값이면 제거하고 재해싱
                         if (rawPw.startsWith("{")) {
-                            System.out.println("⚠️ 사전 인코딩된 비밀번호 감지됨 → 무시하고 해싱 처리");
+                            System.out.println("사전 인코딩된 비밀번호 감지됨 → 무시하고 해싱 처리");
                             rawPw = stripHash(rawPw); // {SSHA256}abc123 → abc123
                         }
                         newEntry.addAttribute("userPassword", hashSHA(rawPw));

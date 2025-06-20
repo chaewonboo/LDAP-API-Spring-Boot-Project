@@ -12,10 +12,14 @@ import com.dsmentoring.ldapapi.service.sync.SyncConfigUpdateService;
 import com.dsmentoring.ldapapi.dto.attribute.LdapReplaceAttributeRequest;
 import com.dsmentoring.ldapapi.dto.sync.SyncInitializeRequest;
 import com.dsmentoring.ldapapi.service.sync.SyncInitializeService;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.List;
 import java.util.Map;
@@ -44,6 +48,8 @@ public class LdapSyncController {
 
     @Autowired
     private SyncInitializeService syncInitializeService;
+
+    private static final Logger logger = LoggerFactory.getLogger(LdapSyncController.class);
 
     @PostMapping("/register")
     public ResponseEntity<String> registerSync(@RequestBody SyncInfoRegisterRequest request) {
@@ -80,15 +86,24 @@ public class LdapSyncController {
         String systemName = request.getSystemName();
         boolean runNow = request.isRunNow(); // boolean 타입
 
+        // log 파일명 설정
+        String safeName = systemName.replaceAll("[^a-zA-Z0-9가-힣_\\-]", "_");
+        MDC.put("systemName", safeName);
+
         try {
             if (runNow) {
                 syncExecuteService.syncToDatabase(systemName);
             }
 
             syncScheduler.scheduleSingleJob(systemName);
-            return ResponseEntity.ok((runNow ? "즉시 실행 + " : "") + "스케줄 등록 완료!");
+            String message = (runNow ? "즉시 실행 + " : "") + "스케줄 등록 완료!";
+            logger.info("[{}] runSync 실행 결과: {}", systemName, message);
+            return ResponseEntity.ok(message);
         } catch (Exception e) {
+            logger.error("[{}] runSync 실행 실패: {}", systemName, e.getMessage(), e);
             return ResponseEntity.status(500).body("실행 실패: " + e.getMessage());
+        } finally {
+            MDC.clear();
         }
     }
 
