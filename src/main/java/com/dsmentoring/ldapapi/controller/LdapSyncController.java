@@ -12,6 +12,8 @@ import com.dsmentoring.ldapapi.service.sync.SyncConfigUpdateService;
 import com.dsmentoring.ldapapi.dto.attribute.LdapReplaceAttributeRequest;
 import com.dsmentoring.ldapapi.dto.sync.SyncInitializeRequest;
 import com.dsmentoring.ldapapi.service.sync.SyncInitializeService;
+import com.dsmentoring.ldapapi.dto.sync.SyncLogRequest;
+import com.dsmentoring.ldapapi.service.sync.SyncLogService;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +25,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.List;
 import java.util.Map;
+import java.io.IOException;
 
 @RestController
 @RequestMapping("/ldap/sync")
@@ -48,6 +51,9 @@ public class LdapSyncController {
 
     @Autowired
     private SyncInitializeService syncInitializeService;
+
+    @Autowired
+    private SyncLogService syncLogService;
 
     private static final Logger logger = LoggerFactory.getLogger(LdapSyncController.class);
 
@@ -121,6 +127,18 @@ public class LdapSyncController {
             return ResponseEntity.ok(result);
         } catch (Exception e) {
             return ResponseEntity.status(500).body("초기화 실패: " + e.getMessage());
+        }
+    }
+
+    @PostMapping("/log")
+    public ResponseEntity<String> getSyncLog(@RequestBody SyncLogRequest request) {
+        String systemName = request.getSystemName();
+        try {
+            String logContent = syncLogService.readSyncLog(systemName);
+            return ResponseEntity.ok(logContent);
+        } catch (IOException e) {
+            logger.error("[{}] 로그 파일 읽기 실패: {}", systemName, e.getMessage());
+            return ResponseEntity.status(500).body("로그 파일을 읽을 수 없습니다: " + e.getMessage());
         }
     }
 }
