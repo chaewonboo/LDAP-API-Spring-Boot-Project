@@ -87,188 +87,96 @@ public class LdapServerStatusResponse {
         this.replicationStatus = replicationStatus;
     }
 
-    // 모든 getter / setter (자동 생성 가능)
+    // getter function
     public String getLdapStatus() {
         return ldapStatus;
-    }
-
-    public void setLdapStatus(String ldapStatus) {
-        this.ldapStatus = ldapStatus;
     }
 
     public String getHostIp() {
         return hostIp;
     }
 
-    public void setHostIp(String hostIp) {
-        this.hostIp = hostIp;
-    }
-
     public int getLdapPort() {
         return ldapPort;
-    }
-
-    public void setLdapPort(int ldapPort) {
-        this.ldapPort = ldapPort;
     }
 
     public String getLdapVersion() {
         return ldapVersion;
     }
 
-    public void setLdapVersion(String ldapVersion) {
-        this.ldapVersion = ldapVersion;
-    }
-
     public String getStartupTime() {
         return startupTime;
-    }
-
-    public void setStartupTime(String startupTime) {
-        this.startupTime = startupTime;
     }
 
     public String getUptimeFormatted() {
         return uptimeFormatted;
     }
 
-    public void setUptimeFormatted(String uptimeFormatted) {
-        this.uptimeFormatted = uptimeFormatted;
-    }
-
     public String getOsInfo() {
         return osInfo;
-    }
-
-    public void setOsInfo(String osInfo) {
-        this.osInfo = osInfo;
     }
 
     public String getHostname() {
         return hostname;
     }
 
-    public void setHostname(String hostname) {
-        this.hostname = hostname;
-    }
-
     public String getInstallPath() {
         return installPath;
-    }
-
-    public void setInstallPath(String installPath) {
-        this.installPath = installPath;
     }
 
     public Map<String, String> getDbPaths() {
         return dbPaths;
     }
 
-    public void setDbPaths(Map<String, String> dbPaths) {
-        this.dbPaths = dbPaths;
-    }
-
     public String getJavaVersion() {
         return javaVersion;
-    }
-
-    public void setJavaVersion(String javaVersion) {
-        this.javaVersion = javaVersion;
     }
 
     public String getJavaHome() {
         return javaHome;
     }
 
-    public void setJavaHome(String javaHome) {
-        this.javaHome = javaHome;
-    }
-
     public String getSuffix() {
         return suffix;
-    }
-
-    public void setSuffix(String suffix) {
-        this.suffix = suffix;
     }
 
     public int getEntryCount() {
         return entryCount;
     }
 
-    public void setEntryCount(int entryCount) {
-        this.entryCount = entryCount;
-    }
-
     public int getCurrentConnections() {
         return currentConnections;
-    }
-
-    public void setCurrentConnections(int currentConnections) {
-        this.currentConnections = currentConnections;
     }
 
     public int getMaxConnections() {
         return maxConnections;
     }
 
-    public void setMaxConnections(int maxConnections) {
-        this.maxConnections = maxConnections;
-    }
-
     public int getTotalConnections() {
         return totalConnections;
-    }
-
-    public void setTotalConnections(int totalConnections) {
-        this.totalConnections = totalConnections;
     }
 
     public int getPendingRequests() {
         return pendingRequests;
     }
 
-    public void setPendingRequests(int pendingRequests) {
-        this.pendingRequests = pendingRequests;
-    }
-
     public int getMaxPendingRequests() {
         return maxPendingRequests;
-    }
-
-    public void setMaxPendingRequests(int maxPendingRequests) {
-        this.maxPendingRequests = maxPendingRequests;
     }
 
     public int getRejectedRequests() {
         return rejectedRequests;
     }
 
-    public void setRejectedRequests(int rejectedRequests) {
-        this.rejectedRequests = rejectedRequests;
-    }
-
     public Map<String, Integer> getOperationCounts() {
         return operationCounts;
-    }
-
-    public void setOperationCounts(Map<String, Integer> operationCounts) {
-        this.operationCounts = operationCounts;
     }
 
     public Map<String, Double> getOperationResponseTimes() {
         return operationResponseTimes;
     }
 
-    public void setOperationResponseTimes(Map<String, Double> operationResponseTimes) {
-        this.operationResponseTimes = operationResponseTimes;
-    }
-
     public String getReplicationStatus() {
         return replicationStatus;
-    }
-
-    public void setReplicationStatus(String replicationStatus) {
-        this.replicationStatus = replicationStatus;
     }
 }

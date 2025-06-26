@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 
 @Service
 public class LdapReplicationLogListService {
-    @Value("${ldap.log.directory}")
+    @Value("${ldap.directory}/logs")
     private String logDirectory;
 
     // LDAP Access 로그 파일 목록을 조회하는 메서드

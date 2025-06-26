@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 
 @Service
 public class LdapAuditLogListService {
-    @Value("${ldap.log.directory}")
+    @Value("${ldap.directory}/logs")
     private String logDirectory;
 
     // LDAP Access 로그 파일 목록을 조회하는 메서드
@@ -35,7 +35,6 @@ public class LdapAuditLogListService {
                 .map(File::getName)
                 .sorted()
                 .collect(Collectors.toList());
-
 
         return new LdapAuditLogListResponse(logFiles);
     }

@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
 @Service
 public class LdapLogContentService {
 
-    @Value("${ldap.log.directory}")
+    @Value("${ldap.directory}/logs")
     private String logDirectory;
 
     public LdapLogContentResponse readLogFile(String type, String filename) throws IOException {
