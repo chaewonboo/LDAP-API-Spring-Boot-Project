@@ -20,12 +20,25 @@ public class LdapSearchEntryService {
     public List<Map<String, Object>> searchLdapEntries(LdapSearchEntryRequest request) throws LDAPException {
         List<Map<String, Object>> results = new ArrayList<>();
 
+        SearchScope scope;
+        switch (request.getSearchScope().toLowerCase()) {
+            case "base":
+                scope = SearchScope.BASE;
+                break;
+            case "one":
+                scope = SearchScope.ONE;
+                break;
+            case "sub":
+            default:
+                scope = SearchScope.SUB;
+                break;
+        }
+
         SearchRequest searchRequest = new SearchRequest(
                 request.getSearchBase(),
-                SearchScope.SUB,
+                scope,
                 request.getSearchFilter(),
-                request.getAttributesInput().toArray(new String[0])
-        );
+                request.getAttributesInput().toArray(new String[0]));
 
         SearchResult searchResult = ldapConnection.search(searchRequest);
 
