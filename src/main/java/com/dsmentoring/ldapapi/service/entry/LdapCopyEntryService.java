@@ -18,14 +18,26 @@ public class LdapCopyEntryService {
         String originalDN = request.getOriginalDN();
         String newDN = request.getNewDN();
         boolean includeChildren = request.isIncludeChildren();
+        boolean deleteOldRDN = request.isDeleteOldRDN();
 
-        if(!includeChildren){
-            // includeChildren 값이 false일 경우 단일 entry 복사만 진행
-            return copySingleEntry(originalDN, newDN);
-        }else{
-            // includeChildren 값이 true일 경우 하위 entry 까지 복사
-            return copyEntryWithChildren(originalDN, newDN);
+        String result;
+        if (!includeChildren) {
+            result = copySingleEntry(originalDN, newDN);
+        } else {
+            result = copyEntryWithChildren(originalDN, newDN);
         }
+
+        // 복사 후 원본 삭제 옵션
+        if (deleteOldRDN) {
+            LDAPResult deleteResult = ldapConnection.delete(originalDN);
+            if (deleteResult.getResultCode() == ResultCode.SUCCESS) {
+                result += " | 원본 Entry 삭제 완료!";
+            } else {
+                result += " | 원본 Entry 삭제 실패!";
+            }
+        }
+
+        return result;
     }
 
     private String copySingleEntry(String originalDN, String newDN) throws LDAPException {
@@ -45,7 +57,7 @@ public class LdapCopyEntryService {
         // Copy하고자 하는 Entry의 하위 Entry 포함 검색
         SearchRequest searchRequest = new SearchRequest(originalDN, SearchScope.SUB, "(objectClass=*)");
         SearchResult searchResult = ldapConnection.search(searchRequest);
-        
+
         // Copy하고자 하는 모든 entry를 검색
         if (searchResult.getEntryCount() == 0) {
             return "복사하고자 하는 엔트리를 찾을 수 없습니다.";
@@ -54,7 +66,6 @@ public class LdapCopyEntryService {
         // Copy할 모든 Entry를 List의 원소로 저장
         List<SearchResultEntry> entries = searchResult.getSearchEntries();
         // System.out.println("1. 복사하고자 하는 Entries: " + entries);
-
 
         for (SearchResultEntry entry : entries) {
             String currentDN = entry.getDN();
@@ -66,7 +77,7 @@ public class LdapCopyEntryService {
                 return "잘못된 DN 구조입니다.";
             }
             // System.out.println("5. 통과했다!!");
-            
+
             // System.out.println("6. 제거할 DN 찾기");
             // 부모 DN: "cn=홍길동.1, ou=신입사원, o=dsmentoring"
             // 자식 DN: "cn=A7BACD8CF97..., cn=홍길동.1, ou=신입사원, o=dsmentoring"
@@ -80,7 +91,7 @@ public class LdapCopyEntryService {
             String newEntryDN = remainDN.isEmpty() ? newDN : remainDN + newDN;
             // System.out.println("8. 새로운 DN: " + newEntryDN);
 
-            //  새로운 Entry 객체 생성 및 LDAP에 추가 (Copy)
+            // 새로운 Entry 객체 생성 및 LDAP에 추가 (Copy)
             Entry copiedEntry = new Entry(newEntryDN, entry.getAttributes());
             ldapConnection.add(new AddRequest(copiedEntry));
 
