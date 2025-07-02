@@ -13,35 +13,60 @@ import java.util.List;
 
 @Service
 public class LdapExportService {
+
     @Autowired
     private LDAPConnection ldapConnection;
 
     public String exportLdapToLDIF(LdapExportRequest request) {
         String baseDN = request.getBaseDN();
         String outputFilePath = request.getOutputFilePath();
+        String filter = request.getFilter() != null && !request.getFilter().trim().isEmpty()
+                ? request.getFilter()
+                : "(objectClass=*)";
+
+        String scopeInput = request.getScope() != null ? request.getScope().toUpperCase() : "BASE";
+        SearchScope scope;
+
+        switch (scopeInput) {
+            case "SUB":
+                scope = SearchScope.SUB;
+                break;
+            case "ONE":
+                scope = SearchScope.ONE;
+                break;
+            case "BASE":
+            default:
+                scope = SearchScope.BASE;
+                break;
+        }
+
+        List<String> attributes = request.getAttributes();
 
         try {
-            // LDIFWriter를 사용해 LDIF 파일로 변환
             File outputFile = new File(outputFilePath);
             try (OutputStream outputStream = new FileOutputStream(outputFile);
-                 LDIFWriter ldifWriter = new LDIFWriter(outputStream)) {
-                // LDAP 검색 요청
-                SearchRequest searchRequest = new SearchRequest(baseDN, SearchScope.SUB, "(objectClass=*)");
+                    LDIFWriter ldifWriter = new LDIFWriter(outputStream)) {
+
+                SearchRequest searchRequest;
+                if (attributes != null && !attributes.isEmpty()) {
+                    String[] attrArray = attributes.toArray(new String[0]);
+                    searchRequest = new SearchRequest(baseDN, scope, filter, attrArray);
+                } else {
+                    // null을 전달하면 모든 속성을 가져옴
+                    searchRequest = new SearchRequest(baseDN, scope, filter);
+                }
+
                 SearchResult searchResult = ldapConnection.search(searchRequest);
-
-                // 검색 결과 개수 로그 출력
-                // System.out.println("검색된 LDAP 엔트리 개수: " + searchResult.getEntryCount());
-
                 List<SearchResultEntry> entries = searchResult.getSearchEntries();
+
                 if (entries.isEmpty()) {
                     return "검색된 LDAP 엔트리가 없습니다. (DN: " + baseDN + ")";
                 }
 
-                for (SearchResultEntry entry : searchResult.getSearchEntries()) {
-                    // Entry 정보를 LDIF 파일에 쓰기
+                for (SearchResultEntry entry : entries) {
                     ldifWriter.writeEntry(entry);
                 }
-                // 파일 비어있는 문제 해결을 위해 즉시기록 설정
+
                 ldifWriter.flush();
             }
 
