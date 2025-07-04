@@ -8,17 +8,19 @@ public class LdapExportRequest {
     private String filter;
     private List<String> attributes;
     private String scope;
+    private boolean decodeBase64 = false;
 
     public LdapExportRequest() {
     }
 
-    public LdapExportRequest(String baseDN, String outputFilePath, String filter, List<String> attributes,
-            String scope) {
+    public LdapExportRequest(String baseDN, String outputFilePath, String filter, List<String> attributes, String scope,
+            boolean decodeBase64) {
         this.baseDN = baseDN;
         this.outputFilePath = outputFilePath;
         this.filter = filter;
         this.attributes = attributes;
         this.scope = scope;
+        this.decodeBase64 = decodeBase64;
     }
 
     // Get & Set Function
@@ -60,5 +62,13 @@ public class LdapExportRequest {
 
     public void setScope(String scope) {
         this.scope = scope;
+    }
+
+    public boolean isDecodeBase64() {
+        return decodeBase64;
+    }
+
+    public void setDecodeBase64(boolean decodeBase64) {
+        this.decodeBase64 = decodeBase64;
     }
 }
