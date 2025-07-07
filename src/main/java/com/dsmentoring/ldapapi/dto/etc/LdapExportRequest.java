@@ -4,23 +4,25 @@ import java.util.List;
 
 public class LdapExportRequest {
     private String baseDN;
-    private String outputFilePath;
+    private String outputFilePath; // 서버 저장용
     private String filter;
     private List<String> attributes;
     private String scope;
     private boolean decodeBase64 = false;
+    private boolean download = false; // 브라우저 다운로드용, true 시 브라우저 다운로드
 
     public LdapExportRequest() {
     }
 
     public LdapExportRequest(String baseDN, String outputFilePath, String filter, List<String> attributes, String scope,
-            boolean decodeBase64) {
+            boolean decodeBase64, boolean download) {
         this.baseDN = baseDN;
         this.outputFilePath = outputFilePath;
         this.filter = filter;
         this.attributes = attributes;
         this.scope = scope;
         this.decodeBase64 = decodeBase64;
+        this.download = download;
     }
 
     // Get & Set Function
@@ -70,5 +72,13 @@ public class LdapExportRequest {
 
     public void setDecodeBase64(boolean decodeBase64) {
         this.decodeBase64 = decodeBase64;
+    }
+
+    public boolean isDownload() {
+        return download;
+    }
+
+    public void setDownload(boolean download) {
+        this.download = download;
     }
 }
