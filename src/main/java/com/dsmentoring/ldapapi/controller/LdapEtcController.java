@@ -15,6 +15,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.io.OutputStream;
 
 @RestController
@@ -61,6 +69,22 @@ public class LdapEtcController {
             return ResponseEntity.ok(response);
         } catch (Exception e) {
             return ResponseEntity.status(500).body("LDAP 가져오기 실패: " + e.getMessage());
+        }
+    }
+
+    @Operation(summary = "LDIF 파일 업로드로 LDAP Import", description = "브라우저에서 업로드한 LDIF 파일을 기반으로 LDAP에 데이터를 가져옵니다.")
+    @PostMapping(value = "/import_ldif_upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<String> importLdapUpload(
+            @Parameter(description = "업로드할 LDIF 파일", content = @Content(mediaType = MediaType.APPLICATION_OCTET_STREAM_VALUE, schema = @Schema(type = "string", format = "binary"))) @RequestParam("file") MultipartFile file) {
+        if (file.isEmpty()) {
+            return ResponseEntity.badRequest().body("업로드된 파일이 없습니다.");
+        }
+
+        try {
+            String result = ldapImportService.importLdapFromMultipart(file);
+            return ResponseEntity.ok(result);
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("업로드 가져오기 실패: " + e.getMessage());
         }
     }
 }

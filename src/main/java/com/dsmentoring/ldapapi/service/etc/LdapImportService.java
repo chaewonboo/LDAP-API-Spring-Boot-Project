@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class LdapImportService {
@@ -25,13 +26,14 @@ public class LdapImportService {
         }
 
         try (InputStream inputStream = new FileInputStream(ldifFile);
-             LDIFReader ldifReader = new LDIFReader(inputStream)) {
+                LDIFReader ldifReader = new LDIFReader(inputStream)) {
 
             int entryCount = 0;
             while (true) {
                 try {
                     Entry entry = ldifReader.readEntry();
-                    if (entry == null) break;
+                    if (entry == null)
+                        break;
 
                     // LDAP 서버에 엔트리 추가
                     AddRequest addRequest = new AddRequest(entry);
@@ -53,6 +55,40 @@ public class LdapImportService {
         } catch (Exception e) {
             e.printStackTrace();
             return "LDAP 데이터를 불러오는 중 오류 발생: " + e.getMessage();
+        }
+    }
+
+    // 브라우저 OS 기준으로 Import 파일 추가 기능
+    public String importLdapFromMultipart(MultipartFile file) {
+        try (InputStream inputStream = file.getInputStream();
+                LDIFReader ldifReader = new LDIFReader(inputStream)) {
+
+            int entryCount = 0;
+            while (true) {
+                try {
+                    Entry entry = ldifReader.readEntry();
+                    if (entry == null)
+                        break;
+
+                    AddRequest addRequest = new AddRequest(entry);
+                    LDAPResult result = ldapConnection.add(addRequest);
+
+                    if (result.getResultCode() == ResultCode.SUCCESS) {
+                        entryCount++;
+                    } else {
+                        System.out.println("엔트리 추가 실패: " + result.getDiagnosticMessage());
+                    }
+                } catch (LDIFException e) {
+                    System.out.println("LDIF 파싱 중 오류 발생: " + e.getMessage());
+                    break;
+                }
+            }
+
+            return "총 " + entryCount + "개의 엔트리가 브라우저 업로드를 통해 추가되었습니다.";
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "파일 업로드 처리 중 오류 발생: " + e.getMessage();
         }
     }
 }
