@@ -5,6 +5,7 @@ import com.dsmentoring.ldapapi.service.entry.LdapSearchEntryService;
 import com.dsmentoring.ldapapi.scheduler.SyncJob;
 import org.quartz.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.quartz.impl.matchers.GroupMatcher;
 
@@ -15,6 +16,7 @@ import java.util.Map;
 public class SyncScheduler {
 
     @Autowired
+    @Qualifier("mainQuartzScheduler")
     private Scheduler scheduler;
 
     @Autowired
