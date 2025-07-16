@@ -14,6 +14,8 @@ import com.dsmentoring.ldapapi.dto.sync.SyncInitializeRequest;
 import com.dsmentoring.ldapapi.service.sync.SyncInitializeService;
 import com.dsmentoring.ldapapi.dto.sync.SyncLogRequest;
 import com.dsmentoring.ldapapi.service.sync.SyncLogService;
+import com.dsmentoring.ldapapi.dto.sync.SyncDeleteRequest;
+import com.dsmentoring.ldapapi.service.sync.SyncDeleteService;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -54,6 +56,9 @@ public class LdapSyncController {
 
     @Autowired
     private SyncLogService syncLogService;
+
+    @Autowired
+    private SyncDeleteService syncDeleteService;
 
     private static final Logger logger = LoggerFactory.getLogger(LdapSyncController.class);
 
@@ -140,5 +145,10 @@ public class LdapSyncController {
             logger.error("[{}] 로그 파일 읽기 실패: {}", systemName, e.getMessage());
             return ResponseEntity.status(500).body("로그 파일을 읽을 수 없습니다: " + e.getMessage());
         }
+    }
+
+    @PostMapping("/delete")
+    public String deleteSync(@RequestBody SyncDeleteRequest request) throws Exception {
+        return syncDeleteService.deleteSyncEntry(request);
     }
 }
