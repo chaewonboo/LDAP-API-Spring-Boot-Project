@@ -26,26 +26,26 @@ public class SyncConfigUpdateService {
         String dn = request.getDn();
         String systemName = extractSystemNameFromDn(dn);
 
-        logSection("⏩ updateAndReschedule() 호출됨");
-        System.out.println("🧾 요청된 DN: " + dn);
-        System.out.println("🔐 systemName: " + systemName);
-        System.out.println("🔍 quartzScheduler 객체 ID: " + System.identityHashCode(quartzScheduler));
+        logSection(">>> updateAndReschedule() 호출됨");
+        System.out.println(">>> 요청된 DN: " + dn);
+        System.out.println(">>> systemName: " + systemName);
+        System.out.println(">>> quartzScheduler 객체 ID: " + System.identityHashCode(quartzScheduler));
 
         JobKey jobKey = JobKey.jobKey(systemName + "_job");
 
-        // 🔻 1. 기존 스케줄 제거
+        // 1. 기존 스케줄 제거
         if (quartzScheduler.checkExists(jobKey)) {
             quartzScheduler.deleteJob(jobKey);
-            System.out.println("🗑️ 기존 스케줄 제거 완료: " + jobKey);
+            System.out.println(">>> 기존 스케줄 제거 완료: " + jobKey);
         } else {
-            System.out.println("ℹ️ 제거할 기존 스케줄 없음: " + jobKey);
+            System.out.println(">>> 제거할 기존 스케줄 없음: " + jobKey);
         }
 
-        // ✏️ 2. LDAP Entry 속성 수정
+        // 2. LDAP Entry 속성 수정
         String modifyResult = ldapReplaceAttributeService.replaceAttributesInEntry(request);
-        System.out.println("✅ Entry 수정 결과: " + modifyResult);
+        System.out.println(">>> Entry 수정 결과: " + modifyResult);
 
-        // 🆕 3. isActive=true면 스케줄 재등록
+        // 3. isActive=true면 스케줄 재등록
         if (isActiveTrue(request)) {
             syncScheduler.scheduleSingleJob(systemName);
             logCurrentJobs("📋 스케줄 재등록 완료 후 현재 등록된 Job 목록:");
@@ -60,7 +60,7 @@ public class SyncConfigUpdateService {
         System.out.println("\n" + header);
         for (String groupName : quartzScheduler.getJobGroupNames()) {
             for (JobKey jobKey : quartzScheduler.getJobKeys(GroupMatcher.jobGroupEquals(groupName))) {
-                System.out.println("🗂️ JobKey: " + jobKey.getName() + ", Group: " + jobKey.getGroup());
+                System.out.println(">>> JobKey: " + jobKey.getName() + ", Group: " + jobKey.getGroup());
             }
         }
         System.out.println();
@@ -69,7 +69,7 @@ public class SyncConfigUpdateService {
     private boolean isActiveTrue(LdapReplaceAttributeRequest request) {
         for (var attr : request.getAttributes()) {
             if (attr.containsKey("isActive")) {
-                System.out.println("🧩 isActive 속성 값: " + attr.get("isActive"));
+                System.out.println(">>> isActive 속성 값: " + attr.get("isActive"));
             }
         }
 
