@@ -16,8 +16,10 @@ public class CorsConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowCredentials(true);
-        config.setAllowedOrigins(List.of("http://localhost:5173")); // React 개발 서버 허용
-        config.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Requested-With", "Accept")); // OPTIONS 요청 헤더 허용
+        config.setAllowedOrigins(List.of("http://localhost:5173", "http://localhost:8080",
+                "http://192.168.56.103:8080")); // React 개발 서버 허용, 배포서버도 허용
+        config.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Requested-With", "Accept")); // OPTIONS 요청
+                                                                                                          // 헤더 허용
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")); // OPTIONS 요청 허용
         config.setExposedHeaders(List.of("Authorization", "Content-Type")); // 응답 헤더 노출
 
