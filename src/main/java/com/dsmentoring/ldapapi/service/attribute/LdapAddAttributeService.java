@@ -1,7 +1,14 @@
 package com.dsmentoring.ldapapi.service.attribute;
 
 import com.dsmentoring.ldapapi.dto.attribute.LdapAddAttributeRequest;
-import com.unboundid.ldap.sdk.*;
+
+import com.unboundid.ldap.sdk.LDAPConnection;
+import com.unboundid.ldap.sdk.Modification;
+import com.unboundid.ldap.sdk.ModificationType;
+import com.unboundid.ldap.sdk.ModifyRequest;
+import com.unboundid.ldap.sdk.LDAPResult;
+import com.unboundid.ldap.sdk.ResultCode;
+import com.unboundid.ldap.sdk.LDAPException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
@@ -25,7 +32,8 @@ public class LdapAddAttributeService {
                 }
             }
 
-            ModifyRequest modifyRequest = new ModifyRequest(request.getDn(), modifications.toArray(new Modification[0]));
+            ModifyRequest modifyRequest = new ModifyRequest(request.getDn(),
+                    modifications.toArray(new Modification[0]));
 
             LDAPResult result = ldapConnection.modify(modifyRequest);
 
